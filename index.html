@@ -177,53 +177,35 @@ main[data-profile]>:not(#room,.shade,#profile){visibility:hidden}
 #photoStatus{font-size:13px;max-width:90%;min-height:30px}
 #profileNotice{top:92%;left:0;width:100%;font-size:14px;color:white;text-shadow:0 1px 2px #321}
 
-/* Botanik V4, 85-B only. Coordinates are mapped into the 390 × 700 game.
-   The visible 2100 × 384 rectangle starts at (34,158) in the 2172 × 724 file.
-   Use one scale for both axes, leaving the transparent margins intact. */
-#ribbon85,.hudPortrait{display:none}
-main[data-botanic]:has(#home:not([hidden])) #awning{display:none}
-main[data-botanic]:has(#home:not([hidden])) header{
- top:0;height:102px;padding:0;display:block;isolation:isolate;pointer-events:none;
- --ribbon-unit:calc(390px * 738 / 910 / 2100);
- --bar-center:calc(700px * 119.5 / 1727);
-}
-main[data-botanic]:has(#home:not([hidden])) #ribbon85{
- display:block;position:absolute;z-index:10;pointer-events:none;
- left:calc(100% * 142 / 910 - 34 * var(--ribbon-unit));
- top:calc(700px * 52 / 1727 - 158 * var(--ribbon-unit));
- width:calc(2172 * var(--ribbon-unit));height:auto
-}
-main[data-botanic]:has(#home:not([hidden])) #rank{
- position:absolute;left:9px;top:8px;width:100px;height:92px;transform:none;
- z-index:30;pointer-events:auto;border-radius:22px
-}
-main[data-botanic]:has(#home:not([hidden])) #rank>img{
- position:absolute;left:0;bottom:0;width:100%;height:auto
-}
-main[data-botanic]:has(#home:not([hidden])) #rank b{
- inset:auto 5px 2px;height:19px;font-size:13px;z-index:2
-}
-main[data-botanic]:has(#home:not([hidden])) .hudPortrait{
- display:block;position:absolute;left:13px;top:0;width:74px;height:74px
-}
-.hudPortrait img:first-child{position:absolute;left:-24%;top:-26%;width:151%;height:151%}
-#hudPhoto{position:absolute;inset:6%;width:88%;height:88%;border-radius:17%;object-fit:cover}
-main[data-botanic]:has(#home:not([hidden])) #balance,
-main[data-botanic]:has(#home:not([hidden])) #energy,
-main[data-botanic]:has(#home:not([hidden])) #settings{
- position:absolute;top:var(--bar-center);transform:translate(-50%,-50%);z-index:30
-}
-main[data-botanic]:has(#home:not([hidden])) #balance{left:41.1%;width:116px;height:44px}
-main[data-botanic]:has(#home:not([hidden])) #balance b{font-size:16px!important}
-main[data-botanic]:has(#home:not([hidden])) .hudRight{display:contents}
-main[data-botanic]:has(#home:not([hidden])) #energy{left:68.68%;width:102px}
-main[data-botanic]:has(#home:not([hidden])) #energy b{font-size:15px}
-main[data-botanic]:has(#home:not([hidden])) #settings{left:88.9%;width:max(46px,var(--touch));height:max(46px,var(--touch));pointer-events:auto}
-main[data-botanic]:has(#home:not([hidden])) #settings img{width:44px;height:44px}
+
+/* Botanik V4 – manifest artboard at the original 910:1727 aspect ratio. */
+main[data-studio]{height:740.142857px}
+main[data-studio]>:is(#awning,header,#rack,#home,.shade){display:none}
+main[data-studio] #room{scale:1}
+main:not([data-studio]) #studio{display:none}
+#studio{position:absolute;inset:0 auto auto 0;width:910px;height:1727px;transform-origin:top left;transform:scale(.428571428571);isolation:isolate}
+#studio>*{position:absolute}
+#studio .layer{overflow:hidden;pointer-events:none}
+#studio .layer img{position:absolute}
+#studio .caption{display:flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;pointer-events:none;font-weight:900;letter-spacing:-.4px;color:#fff6dc;text-shadow:0 2px 2px #482510,1px 0 #482510,-1px 0 #482510;-webkit-text-stroke:.7px}
+#studio .caption.ink{color:#542b17;text-shadow:0 1px #fff4d0}
+#studio [data-text=home]{color:#fff6dc;text-shadow:0 2px 2px #193027,0 0 3px #18372e}
+#studio [data-text=play]{text-shadow:0 4px 2px #003e2f;-webkit-text-stroke:1px}
+#studio [data-text=energy]{text-shadow:0 2px 2px #00564a,0 0 3px #00564a}
+#studio .tap{z-index:100;outline-offset:1px;border-radius:32px;touch-action:manipulation;transition:none;translate:none;scale:none}
+#studio .tap:focus-visible{outline:5px solid #fff;box-shadow:0 0 0 8px #00735d}
+#studio .tap:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,var(--min-hit));height:max(100%,var(--min-hit))}
+#studio .pressed{filter:brightness(.95)}
+#studio .tap:active{translate:none;scale:none}
+#studio .portraitPhoto{border-radius:50%;object-fit:cover}
+#studioNote{z-index:110;top:1344px;left:50%;width:max-content;max-width:820px;transform:translateX(-50%);padding:16px 29px;background:#15392ff5;border-radius:30px;box-shadow:0 5px 16px #3118104d;color:#fff6dc;font-size:31px;font-weight:700;line-height:1.2;text-align:center;pointer-events:none}
+#studioNote:empty{display:none}
+@media(prefers-reduced-motion:reduce){#studio *{transition:none!important;animation:none!important}}
 </style>
 <noscript>Oyunu açmak için HTML görüntüleyicinde JavaScript’i etkinleştir veya dosyayı tarayıcıda aç.</noscript><main><img id=room alt=""><img id=awning alt="" data-img=topbar-background><div class=shade></div>
-<header><img id="ribbon85" data-img="home-hud-bar" alt="" aria-hidden="true"><div id=balance><img data-img=currency-counter alt="Elmas"><b aria-live="polite"></b></div><button id=rank aria-label="Profili aç" aria-haspopup="dialog" aria-controls="profile"><img data-img=level-badge alt=""><span class="hudPortrait" aria-hidden="true"><img data-img="profileBear" alt=""><img id="hudPhoto" hidden alt=""></span><b></b></button><div class=hudRight><div id=energy role=meter aria-label="Enerji" aria-valuemin=0 aria-valuemax=100><img data-img=energy-meter alt=""><b></b></div><button id=settings aria-label=Ayarlar><img data-img=settings-button alt=""></button></div></header>
+<header><div id=balance><img data-img=currency-counter alt="Elmas"><b aria-live="polite"></b></div><button id=rank aria-label="Profili aç" aria-haspopup="dialog" aria-controls="profile"><img data-img=level-badge alt=""><b></b></button><div class=hudRight><div id=energy role=meter aria-label="Enerji" aria-valuemin=0 aria-valuemax=100><img data-img=energy-meter alt=""><b></b></div><button id=settings aria-label=Ayarlar><img data-img=settings-button alt=""></button></div></header>
 <div id=rack><img data-img=bottom-characters alt=""></div><button id=home aria-label="Bölüm 110"><img data-img=level-select-button alt=""><b></b></button>
+<div id="studio" role="region" aria-label="Botanik Atölye"><span id="studioNote" role="status"></span></div>
 <section hidden id=menu><div id=case></div></section>
 <section hidden id=game><div class=bar><button id=pause class=round aria-label=Duraklat>Ⅱ</button><strong>BÖLÜM 110</strong><b id=moves></b></div><div id=target></div><div id=board></div><div id=powers></div><div id=guide><img class=pufi alt="Meraklı Pufi" src="maskotlar/pufi/pufi-03-merakli.png"><span id=hint role=status></span></div></section>
 <section class=veil hidden id=modal><div class=box><img class=pufi hidden id=modalPufi alt=""><img class=pufi hidden id=modalMimi alt="Mimi kutluyor" src="maskotlar/mimi/mimi-03-yasasin.png"><h2 id=head></h2><select hidden aria-label="Atölye arka planı" id=scenes></select><p id=desc></p><button class=wood id=ok></button><button class=link id=cancel></button></div></section>
@@ -287,15 +269,28 @@ Object.assign(art,{"close-button":"assets/close-button-C.png","topbar-background
 Object.assign(art,{"profilePanel":"profil-ekrani/assets/profile-panel-A.png","profileBear":"profil-ekrani/assets/profile-avatar-bear-A.png","profileMeta":"profil-ekrani/assets/profile-meta-icons-2x1-A-clean.png","profileStats":"profil-ekrani/assets/profile-stat-icons-3x2-A.png"})
 Object.assign(art,{"shellB":"ayarlar-tasarim-degerlendirme/assets/panel-B.png","quickB":"ayarlar-tasarim-degerlendirme/assets/quick-controls-B.png","actionsB":"ayarlar-tasarim-degerlendirme/assets/actions-B.png","bellB":"ayarlar-tasarim-degerlendirme/assets/bell.png","globeB":"ayarlar-tasarim-degerlendirme/assets/globe.png","supportB":"ayarlar-tasarim-degerlendirme/assets/support-icon.png","diamondB":"ayarlar-tasarim-degerlendirme/assets/reward-diamond.png","langB":"ayarlar-tasarim-degerlendirme/assets/language-value.png"})
 art["home-hud-bar"]="ana-sayfa-v4-tasarim/assets/85-B-home-hud-bar.png"
+const playerKey='moda-atolyesi.player.v1'
+let player={},attempt=null
+try{player=JSON.parse(localStorage.getItem(playerKey))||{}}catch{}
+if(!player || typeof player!=='object'||Array.isArray(player))player={}
+player.attempts=player.attempts||{}
+
 function updateLabels(chapter,level){
   $("#profileChapter").textContent="Bölüm "+chapter
   $('#home b').textContent='Bölüm '+chapter
   $('#rank b').textContent='LVL '+String(level).padStart(3,'0')
   $('.bar strong').textContent='BÖLÜM '+chapter
-  stage.dataset.chapter=chapter
+  stage.dataset.chapter=chapter;syncIfMounted()
 }
-updateLabels(110,14)
-function fit(){stage.style.setProperty("--touch",Math.ceil(44/Math.min(innerWidth/390,innerHeight/700))+"px");stage.style.setProperty('--scale',Math.min(innerWidth/390,innerHeight/700))}
+updateLabels(player.progress?.level??110,player.profile?.level??player.level??14)
+function fit(){
+ const studioMode=stage.hasAttribute('data-botanic')&&!home.hidden
+ stage.toggleAttribute('data-studio',studioMode)
+ const scale=Math.min(innerWidth/390,innerHeight/(studioMode?390*1727/910:700))
+ stage.style.setProperty('--scale',scale)
+ stage.style.setProperty('--touch',Math.ceil(44/scale)+'px')
+ stage.style.setProperty('--min-hit',Math.ceil(44/scale*910/390)+'px')
+}
 onresize=fit;fit()
 document.querySelectorAll('[data-img]').forEach(el=>el.src=art[el.dataset.img])
 let motion=!!Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -348,18 +343,18 @@ function enter(lost=false){
  play.setAttribute('aria-label',failed?'Tekrar Dene':'Oyna')
  play.querySelector('b')?.remove()
  if(failed)play.insertAdjacentHTML('beforeend','<b>Tekrar Dene</b>')
- menu.hidden=false;game.hidden=home.hidden=modal.hidden=true;anim(panel,[{transform:'translateY(36px) scale(.86)',opacity:0},{transform:'translateY(-3px) scale(1.018)',offset:.72},{transform:'none'}],380)}
+ menu.hidden=false;game.hidden=home.hidden=modal.hidden=true;fit();anim(panel,[{transform:'translateY(36px) scale(.86)',opacity:0},{transform:'translateY(-3px) scale(1.018)',offset:.72},{transform:'none'}],380)}
 home.hidden=false;menu.hidden=true
 stage.onpointermove=e=>{if(!motion||e.pointerType!='mouse')return;let r=stage.getBoundingClientRect();panel.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*4+'deg) rotateX('+( .5-(e.clientY-r.top)/r.height)*3+'deg)'}
 stage.onpointerleave=()=>panel.style.transform=''
-closeBtn.onclick=async()=>{menu.inert=true;await anim(panel,[{opacity:1},{opacity:0,transform:'scale(.88) translateY(35px)'}],180);menu.hidden=true;home.hidden=false;menu.inert=false}
+closeBtn.onclick=async()=>{menu.inert=true;await anim(panel,[{opacity:1},{opacity:0,transform:'scale(.88) translateY(35px)'}],180);menu.hidden=true;home.hidden=false;menu.inert=false;fit();syncIfMounted();studioFocus('play-level',home)}
 home.onclick=enter
 const scenes=$('#scenes'),pictures=[art['screen-background'],...["assets/background-study-01.png","assets/background-study-02.png","assets/background-study-03.png","assets/background-study-04.png","assets/background-study-05.png"]]
 ;["Klasik Atölye","Güneşli Şehir Atölyesi","Çatı Katı Tasarım Stüdyosu","Akdeniz Terzi Dükkânı","Gece Couture Atölyesi","Botanik Tekstil Stüdyosu"].forEach((n,i)=>scenes.add(new Option(n,i)))
 function showWorkshop(index){
  scenes.selectedIndex=index
  stage.toggleAttribute('data-botanic',index===5)
- $('#room').src=pictures[index]
+ $('#room').src=pictures[index];fit();syncIfMounted()
 }
 showWorkshop(5)
 scenes.onchange=()=>{showWorkshop(scenes.selectedIndex);modal.hidden=true;anim($('#room'),[{opacity:.6},{opacity:1}],350)}
@@ -549,24 +544,19 @@ busy=false;if(!left)finishAttempt();if(!left)dialog('Bölüm tamamlandı','40 d�
 function updateBalance(amount){
  const label=document.querySelector('#balance b')
  label.textContent=amount.toLocaleString('tr-TR')
- label.style.fontSize=Math.min(17,135/label.textContent.length)+'px'
+ label.style.fontSize=Math.min(17,135/label.textContent.length)+'px';syncIfMounted()
 }
 function updateEnergy(value){
  const energy=document.getElementById('energy')
  const percent=Math.max(0,Math.min(100,Math.round(Number(value)||0)))
  energy.setAttribute('aria-valuenow',percent)
- energy.querySelector('b').textContent='%'+percent
+ energy.querySelector('b').textContent='%'+percent;syncIfMounted()
 }
-updateEnergy(100)
-updateBalance(48290)
+updateEnergy(player.energy?.percent??100)
+updateBalance(player.wallet?.diamonds??48290)
 
 /* Only actual first attempts in this installation count. Other counters
    stay unset until the corresponding game systems provide data. */
-const playerKey='moda-atolyesi.player.v1'
-let player={},attempt=null
-try{player=JSON.parse(localStorage.getItem(playerKey))||{}}catch{}
-if(!player || typeof player!=='object'||Array.isArray(player))player={}
-player.attempts=player.attempts||{}
 function persistPlayer(){
  try{localStorage.setItem(playerKey,JSON.stringify(player));return true}catch{return false}
 }
@@ -593,13 +583,6 @@ const counters=stats.map(([id,label],i)=>{
  cell.append(dt,dd);$('#profileStats').append(cell)
  return dd
 })
-function updateHudPhoto(){
- const photo=$('#hudPhoto')
- photo.hidden=!player.avatar
- if(player.avatar)photo.src=player.avatar
- else photo.removeAttribute('src')
-}
-updateHudPhoto()
 function previewAvatar(src){
  photo.hidden=!src
  if(src)photo.src=src
@@ -650,7 +633,7 @@ rank.onclick=()=>{
 function closeProfile(){
  ++photoToken;profile.hidden=true;delete stage.dataset.profile
  for(const el of restore)el.inert=false
- rank.focus()
+ studioFocus('profile',rank)
 }
 $('#profileClose').onclick=closeProfile
 avatar.onclick=()=>editor.hidden?editProfile(true):upload.click()
@@ -681,7 +664,7 @@ upload.onchange=async()=>{
 editor.onsubmit=e=>{
  e.preventDefault()
  if($('#profileSave').disabled)return
- player.name=profileInput.value.trim();player.avatar=draft;updateHudPhoto()
+ player.name=profileInput.value.trim();player.avatar=draft;syncIfMounted()
  const today=new Date()
  if(!player.memberSince&&(draft||player.name))player.memberSince=String(today.getMonth()+1).padStart(2,'0')+'/'+today.getFullYear()
  const saved=persistPlayer()
@@ -696,5 +679,175 @@ profile.addEventListener('keydown',e=>{
  if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();last.focus()}
  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();list[0].focus()}
 })
+
+
+// Botanik V4. Only the selected files and existing shared PNGs are used.
+// Each layer has a source box followed by a proportional fit of its alpha bounds.
+const studio=$('#studio'),note=$('#studioNote')
+const studioArt={85:art['home-hud-bar'],...{"86":"ana-sayfa-v4-tasarim/ready/86-100/86-A-home-profile-avatar-v2.png","87":"ana-sayfa-v4-tasarim/ready/86-100/87-A-home-level-pill-v2.png","88":"ana-sayfa-v4-tasarim/ready/86-100/88-A-home-gift-event-v2.png","89":"ana-sayfa-v4-tasarim/ready/86-100/89-A-home-fashion-event-v2.png","90":"ana-sayfa-v4-tasarim/ready/86-100/90-A-home-timer-pill-v2.png","91":"ana-sayfa-v4-tasarim/ready/86-100/91-A-home-progress-pill-v2.png","92":"ana-sayfa-v4-tasarim/ready/86-100/92-B-home-collection-v2.png","93":"ana-sayfa-v4-tasarim/ready/86-100/93-C-home-quests-v2.png","94":"ana-sayfa-v4-tasarim/ready/86-100/94-A-home-nav-dock-v2.png","95":"ana-sayfa-v4-tasarim/ready/86-100/95-A-home-selected-tab-v2.png","96":"ana-sayfa-v4-tasarim/ready/86-100/96-C-home-shop-v2.png","97":"ana-sayfa-v4-tasarim/ready/86-100/97-A-home-tournament-v2.png","98":"ana-sayfa-v4-tasarim/ready/86-100/98-B-home-home-building-v2.png","99":"ana-sayfa-v4-tasarim/ready/86-100/99-A-home-friends-v2.png","100":"ana-sayfa-v4-tasarim/ready/86-100/100-B-home-achievements-v2.png"}}
+const studioLayers=[[85,"",10,142,52,738,135,1.8,-51.3,733.05,244.35],
+ [86,"profile",30,34,26,207,210,-17.056,-18.667,243.833,243.833],
+ [87,"profile",40,62,188,153,52,-17.386,-6.339,188.816,62.939],
+ [88,"gift-event",20,30,286,127,112,-4.115,-7.467,136.059,124.341],
+ [89,"fashion-event",20,27,454,128,129,-6.447,-9.149,140.665,146.154],
+ [90,"gift-event",30,15,385,162,54,-18.326,-7.452,199.018,66.339],
+ [91,"fashion-event",30,15,566,153,55,-34.364,-10.955,222.136,74.045],
+ [92,"collection",20,727,273,157,105,-18,-12,192,128],
+ [93,"quests",20,745,431,132,115,-10.352,-12.254,154.59,141.276],
+ [94,"",40,0,1474,910,253,-20.92,-39.113,946.609,315.536],
+ [95,"home",50,333,1444,236,264,-12.167,-25.667,265.146,311.667],
+ [96,"shop",60,36,1516,134,117,-9.538,-19.5,152.831,152.831],
+ [97,"tournament",60,205,1512,115,117,-7.34,-5.933,129.375,126.418],
+ [98,"home",60,360,1468,179,163,-9.288,-11.114,202.515,185.073],
+ [99,"friends",60,583,1515,132,117,-14.438,-24.027,168.84,158.916],
+ [100,"achievements",60,750,1507,125,128,-9.971,-8.471,148.471,146.588],
+ ["currency-counter","diamonds",30,250,86,248,72,-10.956,-10.313,269.787,90.386],
+ ["energy-meter","energy",30,516,85,218,73,-6.813,-2.246,231.199,77.066],
+ ["settings-button","settings",30,758,75,102,97,-1.848,-4.014,105.529,104.191],
+ ["level-select-button","play-level",30,221,1173,463,169,-7.015,4.703,476.153,158.718],
+ [87,"collection",30,724,363,171,57,-19.432,-7.643,211.03,70.343],
+ [87,"quests",30,731,530,168,61,-19.091,-5.009,207.327,69.109]]
+const studioLabels=[["level","profile",50,72,195,135,33,32,""],
+ ["diamonds","diamonds",40,270,96,145,47,42,""],
+ ["energy","energy",40,592,97,116,43,40,""],
+ ["gift-timer","gift-event",40,26,397,141,32,27,""],
+ ["fashion-progress","fashion-event",40,39,575,105,38,34,""],
+ ["collection","collection",40,733,375,153,33,30,"Koleksiyon"],
+ ["quests","quests",40,753,543,127,33,30,"Görevler"],
+ ["play","play-level",40,286,1216,341,74,64,""],
+ ["shop","shop",70,48,1639,120,34,28,"Mağaza"],
+ ["tournament","tournament",70,204,1639,124,34,28,"Turnuva"],
+ ["home","home",70,365,1631,183,40,30,"Ana Ekran"],
+ ["friends","friends",70,581,1639,145,34,28,"Arkadaşlar"],
+ ["achievements","achievements",70,751,1639,144,34,28,"Başarılar"]]
+const studioTargets=[["profile","Profil",34,26,207,214,"profile"],
+ ["diamonds","Elmas sayacı",250,86,248,72,"currency"],
+ ["energy","Enerji",516,85,218,73,"energy"],
+ ["settings","Ayarlar",758,75,102,97,"settings"],
+ ["gift-event","Süreli hediye",15,280,162,159,"gift-event"],
+ ["fashion-event","Moda etkinliği",15,450,153,171,"fashion-event"],
+ ["collection","Koleksiyon",721,270,177,150,"collection"],
+ ["quests","Görevler",731,428,168,164,"quests"],
+ ["play-level","Bölüm oyna",221,1173,463,169,"level"],
+ ["shop","Mağaza",19,1501,167,181,"shop"],
+ ["tournament","Turnuva",191,1501,143,181,"tournament"],
+ ["home","Ana Ekran",335,1444,236,264,"home"],
+ ["friends","Arkadaşlar",574,1501,154,181,"friends"],
+ ["achievements","Başarılar",735,1501,169,181,"achievements"]]
+const studioText={},studioButtons={},studioGroups={}
+function placeStudio(el,x,y,w,h,z){
+ Object.assign(el.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',zIndex:String(z)})
+ return el
+}
+function addStudioItem(node,owner){
+ if(owner)(studioGroups[owner]??=[]).push(node)
+ studio.append(node)
+}
+for(const [id,owner,z,x,y,w,h,left,top,width,height] of studioLayers){
+ const layer=placeStudio(document.createElement('span'),x,y,w,h,z)
+ layer.className='layer';layer.dataset.layer=id;layer.setAttribute('aria-hidden','true')
+ const icon=placeStudio(new Image(),left,top,width,height,0)
+ icon.alt='';icon.src=studioArt[id]||art[id];layer.append(icon)
+ if(id===86){
+  const saved=placeStudio(new Image(),16,15,175,175,1)
+  saved.alt='';saved.className='portraitPhoto';saved.id='studioPhoto';saved.hidden=true;layer.append(saved)
+ }
+ addStudioItem(layer,owner)
+}
+for(const [id,owner,z,x,y,w,h,size,label] of studioLabels){
+ const text=placeStudio(document.createElement('span'),x,y,w,h,z)
+ text.className='caption'+(['level','diamonds','collection','quests'].includes(id)?' ink':'')
+ text.dataset.text=id;text.style.fontSize=size+'px';text.textContent=label
+ text.setAttribute('aria-hidden','true')
+ studioText[id]=text;addStudioItem(text,owner)
+}
+function syncStudio(){
+ if(!studio.hasAttribute('data-ready'))return
+ const chapter=$('#home b').textContent,balance=$('#balance b').textContent,energy=$('#energy b').textContent
+ const values={level:$('#rank b').textContent,diamonds:balance,energy,play:chapter}
+ // A disconnected event never awards anything or starts its own countdown.
+ const events=player.events||{},end=events.gift?.endsAt
+ const remaining=typeof end==='number'?end-Date.now():Date.parse(end)-Date.now()
+ const minutes=Math.ceil(remaining/60000)
+ values['gift-timer']=Number.isFinite(minutes)&&minutes>0?(minutes>=60?Math.floor(minutes/60)+' sa ':'')+minutes%60+' dk':'—'
+ const current=events.fashion?.progress,total=events.fashion?.goal
+ values['fashion-progress']=Number.isSafeInteger(current)&&current>=0&&Number.isSafeInteger(total)&&total>0?current+'/'+total:'—'
+ for(const [id,value] of Object.entries(values))studioText[id].textContent=value
+ studioButtons.profile.setAttribute('aria-label','Profili aç, '+(player.name||'Misafir')+', '+values.level)
+ studioButtons.diamonds.setAttribute('aria-label','Elmas sayacı, '+balance)
+ studioButtons.energy.setAttribute('aria-label','Enerji, '+energy)
+ studioButtons['play-level'].setAttribute('aria-label',chapter)
+ for(const [id,caption] of [['gift-event','gift-timer'],['fashion-event','fashion-progress']]){
+  const b=studioButtons[id];b.setAttribute('aria-label',b.title+(values[caption]==='—'?', etkin değil':', '+values[caption]))
+ }
+ const saved=$('#studioPhoto')
+ if(player.avatar&&saved.getAttribute('src')!==player.avatar)saved.src=player.avatar
+ if(!player.avatar)saved.removeAttribute('src')
+ saved.hidden=!player.avatar
+ if(stage.hasAttribute('data-studio')){
+  for(const [id,,,,w,,font] of studioLabels){
+   const txt=studioText[id]
+   txt.style.fontSize=font+'px'
+   if(txt.scrollWidth>w)txt.style.fontSize=Math.floor(font*w/txt.scrollWidth*10)/10+'px'
+  }
+ }
+}
+let noteTimer
+function studioMessage(value){
+ clearTimeout(noteTimer);note.textContent=value
+ if(!value)return
+ anim(note,[{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],145)
+ noteTimer=setTimeout(()=>note.textContent='',2500)
+}
+function triggerStudio(id,label){
+ studioMessage('')
+ if(id==='profile')return rank.onclick()
+ if(id==='settings')return setPrefs(true)
+ if(id==='play-level'){enter();closeBtn.focus({preventScroll:true});return}
+ if(id==='home')return
+ if(id==='diamonds')return studioMessage('Elmas bakiyen · '+studioText.diamonds.textContent)
+ if(id==='energy')return studioMessage('Enerjin · '+studioText.energy.textContent)
+ if(id==='gift-event'||id==='fashion-event')return studioMessage(label+' şu anda etkin değil.')
+ if(id==='achievements')return studioMessage('İlk deneme zaferi · '+Object.values(player.attempts).filter(v=>v==='won').length)
+ studioMessage(label+' bu sürümde henüz açık değil.')
+}
+for(const [id,label,x,y,w,h,intent] of studioTargets){
+ const button=placeStudio(document.createElement('button'),x,y,w,h,100)
+ button.type='button';button.className='tap';button.dataset.intent=intent;button.title=label
+ button.setAttribute('aria-label',label)
+ if(id==='home')button.setAttribute('aria-current','page')
+ if(['profile','settings','play-level'].includes(id))button.setAttribute('aria-controls',({profile:'profile',settings:'prefs','play-level':'menu'})[id])
+ const group=studioGroups[id]
+ for(const el of group)el.style.transformOrigin=(x+w/2-parseFloat(el.style.left))+'px '+(y+h/2-parseFloat(el.style.top))+'px'
+ function press(down){
+  for(const el of group){
+   el.classList.toggle('pressed',down)
+   el.style.transform=down&&motion?'translateY(4px) scale(.94)':''
+  }
+ }
+ button.onpointerdown=e=>{if(e.isPrimary&&e.button===0)press(true)}
+ button.onpointercancel=button.onpointerup=button.onpointerleave=button.onblur=()=>press(false)
+ button.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){if(e.repeat)e.preventDefault();else press(true)}}
+ button.onkeyup=()=>press(false)
+ button.onclick=()=>{
+  press(false)
+  if(motion)for(const el of group){
+   el.getAnimations().forEach(a=>a.cancel())
+   anim(el,[{transform:'scale(.94)'},{transform:'scale(1.045)',offset:.52},{transform:'none'}],215)
+  }
+  triggerStudio(id,label)
+ }
+ studioButtons[id]=button;studio.append(button)
+}
+studio.dataset.ready='';syncStudio()
+if(player.events?.gift?.endsAt)setInterval(syncStudio,30000)
+
+function syncIfMounted(){
+ if($('#studio').dataset.ready)syncStudio()
+}
+function studioFocus(id,other){
+ const target=stage.hasAttribute('data-studio')?studioButtons[id]:other
+ target.focus({preventScroll:true})
+}
 
 </script></html>
