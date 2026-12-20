@@ -785,10 +785,10 @@ function syncStudio(){
  if(!player.avatar)saved.removeAttribute('src')
  saved.hidden=!player.avatar
  if(stage.hasAttribute('data-studio')){
-  for(const [id,,,,w,,font] of studioLabels){
+  for(const [id,,,,,width,,font] of studioLabels){
    const txt=studioText[id]
    txt.style.fontSize=font+'px'
-   if(txt.scrollWidth>w)txt.style.fontSize=Math.floor(font*w/txt.scrollWidth*10)/10+'px'
+   while(txt.scrollWidth>width&&parseFloat(txt.style.fontSize)>17)txt.style.fontSize=(parseFloat(txt.style.fontSize)-.5)+'px'
   }
  }
 }
