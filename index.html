@@ -47,17 +47,17 @@ header b{line-height:1}
 main[data-settings]>:not(#room,.shade,#prefs){visibility:hidden}
 #prefs{z-index:35;display:grid;place-items:center;background:#25110866;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:#622c11;text-shadow:0 1px 1px #fff7d0}
 #prefs button:focus-visible{outline:3px solid #057d91;outline-offset:1px}
-#settingsCard{position:relative;width:390px;height:693px}
-#settingsCard>*{position:absolute;margin:0}
+#settingsCard{position:relative;text-align:center;width:390px;height:693px}
+#settingsCard button{-webkit-text-stroke:.22px}#settingsCard>*{position:absolute;margin:0}
 #settingsCard>img{inset:0;filter:drop-shadow(0 6px 6px #3b0d0066)}
-#prefsTitle{top:105px;width:100%;line-height:44px;font-size:32px;letter-spacing:-.6px;color:#fff4cf;text-shadow:0 2px #8c2411,0 4px 3px #6a1e16;-webkit-text-stroke:.6px}
+#prefsTitle{left:0;top:105px;width:100%;line-height:44px;font-size:32px;letter-spacing:-.6px;color:#fff4cf;text-shadow:0 2px #8c2411,0 4px 3px #6a1e16;-webkit-text-stroke:.6px}
 #settingsClose{top:122px;left:327px;transform:translate(-50%,-50%);width:max(59px,var(--touch));height:max(59px,var(--touch));display:grid;place-items:center;border-radius:50%}
 #settingsClose img{width:62px;height:auto;filter:drop-shadow(0 3px 2px #69170f66)}
 #quickRow{top:169px;left:51px;width:288px;display:grid;grid-template-columns:repeat(4,72px)}
 #quickRow button{position:relative;height:95px;display:grid;align-items:end;padding-bottom:6px;font-size:15px;letter-spacing:-.3px;text-shadow:inherit;border-radius:13px}
 #quickRow .sprite{position:absolute;top:3px;left:0;width:72px;height:69px;overflow:hidden;filter:drop-shadow(0 2px 1px #69291352)}
 #quickRow .sprite>img{position:absolute;width:352px;height:117.33px;left:calc(-8px - var(--i) * 88px);top:-24px}
-#quickRow [aria-checked=false] .sprite>img{filter:grayscale(.97) sepia(.18) brightness(.89)}
+#quickRow [aria-checked=false]:not([data-key=hints]) .sprite>img{filter:grayscale(.97) sepia(.18) brightness(.89)}
 #quickRow .state{position:absolute;width:27px;height:27px;top:46px;left:45px;border-radius:50%;overflow:hidden;background:#5b4133;box-shadow:0 1px 2px #57210077}
 #quickRow .state img{position:absolute;left:-65px;top:-82px;width:426px;height:142px}
 #quickRow [aria-checked=false] .state img{display:none}
@@ -65,22 +65,25 @@ main[data-settings]>:not(#room,.shade,#prefs){visibility:hidden}
 #quickRow [data-key=hints][aria-checked=false] .state{display:none}
 /* The fourth tile has a baked-in diagonal stripe. Use clean portions of
    the same PNG to show the unstruck bulb only when hints are enabled. */
-#quickRow .lit{position:absolute;inset:0;overflow:hidden}
+#quickRow .lit{isolation:isolate;position:absolute;inset:0;overflow:hidden}
 #quickRow .lit img{position:absolute;left:-272px;top:-24px;width:352px;height:117.33px}
 #quickRow [aria-checked=false] .lit,#quickRow [data-key=hints][aria-checked=true] .sprite>img{display:none}
 #quickRow .lit .baseLamp img{left:-8px}#quickRow .lit{clip-path:inset(3px 3px 0 4px round 16px)}
 #quickRow .lit .fill{left:16px;top:-9px;transform:scale(6);transform-origin:21px 43px;clip-path:inset(38px 326px 69px 16px)}
-#quickRow .lit .half{position:absolute;inset:0;clip-path:polygon(14% 9%,51% 9%,51% 44%,43% 55%,43% 77%,14% 77%)}
+#quickRow .lit .half,#quickRow .lit .stem,#quickRow .lit .core{position:absolute;inset:0}
+#quickRow .lit .half{clip-path:polygon(14% 9%,51% 9%,51% 44%,39% 52%,14% 52%)}
 #quickRow .lit .mirror{transform:scaleX(-1);left:1px}
-#quickRow .lit .stem{position:absolute;inset:0;clip-path:polygon(50% 64%,60% 55%,60% 66%,63% 66%,63% 84%,50% 84%)}
-#quickRow .lit .core{left:-272px;top:-19px;clip-path:circle(7px at 308px 55px)}
+#quickRow .lit .stem{clip-path:inset(47.6px 27px 12px 31.5px round 2px)}
+#quickRow .lit .core{clip-path:polygon(24.5px 28px,48px 28px,47px 35px,43.5px 40px,43px 46px,29px 46px,28.5px 40px,25px 35px)}
+#quickRow .lit .core img{top:-13px;left:-271px;transform:scale(2);transform-origin:304px 50px}
+#quickRow .lit .lightParts{position:absolute;inset:0;mix-blend-mode:screen;filter:grayscale(1) contrast(3.5) brightness(.93) sepia(.35) drop-shadow(0 1px 1px #000)}
 #notices,.plainB{left:52px;width:286px;text-align:left;text-shadow:inherit;border-radius:9px;display:flex;align-items:center;padding-left:46px;font-size:17px;letter-spacing:-.25px}
 #notices{top:270px;height:51px;font-size:19px}
 #notices .bellB,.plainB>img{position:absolute;left:0;height:auto}
 #notices .bellB{width:46px}
-#notices img.switchB{position:absolute;right:2px;width:73px;height:auto}
+#notices img.switchB{position:absolute;right:2px;width:75px;height:34px}
 #notices[aria-checked=true] .offB,#notices[aria-checked=false] .onB{display:none}
-#notices .switchB.onB{right:-5px;width:84px}
+#notices .switchB.onB{right:-5px;width:84px;height:auto}
 #settingsCard .actionB{border-radius:20px;text-shadow:inherit;filter:drop-shadow(0 2px 1px #823f1773);display:grid;place-items:center;padding-left:32px;font-size:17px}
 .actionB .slice{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 .slice img{position:absolute;width:136%;height:672%;left:-17.5%;top:-306%}
@@ -97,6 +100,7 @@ main[data-settings]>:not(#room,.shade,#prefs){visibility:hidden}
 #helpB:after{content:'›';position:absolute;right:2px;top:0;font-size:30px;line-height:37px}
 #inviteB,#followB{top:502px;height:45px;width:143px}
 #inviteB{left:45px}
+#inviteB .slice,#followB .slice{inset:2px 0;border-radius:17px}
 #followB{right:45px}
 #followB .slice img{top:-502%}
 #rewardB{position:absolute;top:-16px;right:-5px;width:81px;height:32px;display:grid;place-items:center;padding-right:21px;font-size:14px}
@@ -339,8 +343,7 @@ $('#buildB').textContent='Sürüm '+document.querySelector('meta[name="version"]
 const quickKeys=[['music','Müzik'],['sound','Ses'],['vibration','Titreşim'],['hints','İpucu']]
 const tileB='<img alt="" src="'+art.quickB+'">'
 const lampB='<span class="lit"><span class="baseLamp">'+tileB+'</span><img alt="" class="fill" src="'+art.quickB+'">'+
- ['half','half mirror','stem','stem mirror'].map(c=>'<span class="'+c+'">'+tileB+'</span>').join('')+
- '<img alt="" class="core" src="'+art.quickB+'"></span>'
+ '<span class="lightParts">'+['half','half mirror','stem','core'].map(c=>'<span class="'+c+'">'+tileB+'</span>').join('')+'</span></span>'
 quickKeys.forEach(([key,label],i)=>{
  const button=document.createElement('button')
  button.setAttribute('role','switch')
