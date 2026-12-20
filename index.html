@@ -176,9 +176,53 @@ main[data-profile]>:not(#room,.shade,#profile){visibility:hidden}
 #profileEditor .wood{color:white}
 #photoStatus{font-size:13px;max-width:90%;min-height:30px}
 #profileNotice{top:92%;left:0;width:100%;font-size:14px;color:white;text-shadow:0 1px 2px #321}
+
+/* Botanik V4, 85-B only. Coordinates are mapped into the 390 × 700 game.
+   The visible 2100 × 384 rectangle starts at (34,158) in the 2172 × 724 file.
+   Use one scale for both axes, leaving the transparent margins intact. */
+#ribbon85,.hudPortrait{display:none}
+main[data-botanic]:has(#home:not([hidden])) #awning{display:none}
+main[data-botanic]:has(#home:not([hidden])) header{
+ top:0;height:102px;padding:0;display:block;isolation:isolate;pointer-events:none;
+ --ribbon-unit:calc(390px * 738 / 910 / 2100);
+ --bar-center:calc(700px * 119.5 / 1727);
+}
+main[data-botanic]:has(#home:not([hidden])) #ribbon85{
+ display:block;position:absolute;z-index:10;pointer-events:none;
+ left:calc(100% * 142 / 910 - 34 * var(--ribbon-unit));
+ top:calc(700px * 52 / 1727 - 158 * var(--ribbon-unit));
+ width:calc(2172 * var(--ribbon-unit));height:auto
+}
+main[data-botanic]:has(#home:not([hidden])) #rank{
+ position:absolute;left:9px;top:8px;width:100px;height:92px;transform:none;
+ z-index:30;pointer-events:auto;border-radius:22px
+}
+main[data-botanic]:has(#home:not([hidden])) #rank>img{
+ position:absolute;left:0;bottom:0;width:100%;height:auto
+}
+main[data-botanic]:has(#home:not([hidden])) #rank b{
+ inset:auto 5px 2px;height:19px;font-size:13px;z-index:2
+}
+main[data-botanic]:has(#home:not([hidden])) .hudPortrait{
+ display:block;position:absolute;left:13px;top:0;width:74px;height:74px
+}
+.hudPortrait img:first-child{position:absolute;left:-24%;top:-26%;width:151%;height:151%}
+#hudPhoto{position:absolute;inset:6%;width:88%;height:88%;border-radius:17%;object-fit:cover}
+main[data-botanic]:has(#home:not([hidden])) #balance,
+main[data-botanic]:has(#home:not([hidden])) #energy,
+main[data-botanic]:has(#home:not([hidden])) #settings{
+ position:absolute;top:var(--bar-center);transform:translate(-50%,-50%);z-index:30
+}
+main[data-botanic]:has(#home:not([hidden])) #balance{left:41.1%;width:116px;height:44px}
+main[data-botanic]:has(#home:not([hidden])) #balance b{font-size:16px!important}
+main[data-botanic]:has(#home:not([hidden])) .hudRight{display:contents}
+main[data-botanic]:has(#home:not([hidden])) #energy{left:68.68%;width:102px}
+main[data-botanic]:has(#home:not([hidden])) #energy b{font-size:15px}
+main[data-botanic]:has(#home:not([hidden])) #settings{left:88.9%;width:max(46px,var(--touch));height:max(46px,var(--touch));pointer-events:auto}
+main[data-botanic]:has(#home:not([hidden])) #settings img{width:44px;height:44px}
 </style>
-<noscript>Oyunu açmak için HTML görüntüleyicinde JavaScript’i etkinleştir veya dosyayı tarayıcıda aç.</noscript><main><img id=room data-img=screen-background alt=""><img id=awning alt="" data-img=topbar-background><div class=shade></div>
-<header><div id=balance><img data-img=currency-counter alt="Elmas"><b aria-live="polite"></b></div><button id=rank aria-label="Profili aç" aria-haspopup="dialog" aria-controls="profile"><img data-img=level-badge alt=""><b></b></button><div class=hudRight><div id=energy role=meter aria-label="Enerji" aria-valuemin=0 aria-valuemax=100><img data-img=energy-meter alt=""><b></b></div><button id=settings aria-label=Ayarlar><img data-img=settings-button alt=""></button></div></header>
+<noscript>Oyunu açmak için HTML görüntüleyicinde JavaScript’i etkinleştir veya dosyayı tarayıcıda aç.</noscript><main><img id=room alt=""><img id=awning alt="" data-img=topbar-background><div class=shade></div>
+<header><img id="ribbon85" data-img="home-hud-bar" alt="" aria-hidden="true"><div id=balance><img data-img=currency-counter alt="Elmas"><b aria-live="polite"></b></div><button id=rank aria-label="Profili aç" aria-haspopup="dialog" aria-controls="profile"><img data-img=level-badge alt=""><span class="hudPortrait" aria-hidden="true"><img data-img="profileBear" alt=""><img id="hudPhoto" hidden alt=""></span><b></b></button><div class=hudRight><div id=energy role=meter aria-label="Enerji" aria-valuemin=0 aria-valuemax=100><img data-img=energy-meter alt=""><b></b></div><button id=settings aria-label=Ayarlar><img data-img=settings-button alt=""></button></div></header>
 <div id=rack><img data-img=bottom-characters alt=""></div><button id=home aria-label="Bölüm 110"><img data-img=level-select-button alt=""><b></b></button>
 <section hidden id=menu><div id=case></div></section>
 <section hidden id=game><div class=bar><button id=pause class=round aria-label=Duraklat>Ⅱ</button><strong>BÖLÜM 110</strong><b id=moves></b></div><div id=target></div><div id=board></div><div id=powers></div><div id=guide><img class=pufi alt="Meraklı Pufi" src="maskotlar/pufi/pufi-03-merakli.png"><span id=hint role=status></span></div></section>
@@ -242,6 +286,7 @@ const art={"modal-panel":"assembled-assets/modal-panel-A-v2.png","level-header":
 Object.assign(art,{"close-button":"assets/close-button-C.png","topbar-background":"assets/topbar-background-C-balanced-v3.png","toggle-on":"assets/toggle-on-B-batch-v1.png","toggle-off":"assets/toggle-off-C-batch-v1.png","difficulty-label":"assets/difficulty-label-B-batch-v1.png","reward-multiplier-tag":"assets/reward-multiplier-tag-B-batch-v1.png","failure-message":"assets/failure-message-B-batch-v1.png","objective-status-row":"assets/objective-status-row-A-batch-v1.png","double-retry-offer":"assets/double-retry-offer-A-batch-v1.png"},{"level-select-button":"assets/24-B-level-select-button.png","settings-button":"assets/settings-button-C-balanced-v3.png","level-badge":"assets/level-badge-C-balanced-v3.png","currency-counter":"assets/currency-counter-B-diamond-v1.png","energy-meter":"assets/energy-meter-C-simple-v4.png"})
 Object.assign(art,{"profilePanel":"profil-ekrani/assets/profile-panel-A.png","profileBear":"profil-ekrani/assets/profile-avatar-bear-A.png","profileMeta":"profil-ekrani/assets/profile-meta-icons-2x1-A-clean.png","profileStats":"profil-ekrani/assets/profile-stat-icons-3x2-A.png"})
 Object.assign(art,{"shellB":"ayarlar-tasarim-degerlendirme/assets/panel-B.png","quickB":"ayarlar-tasarim-degerlendirme/assets/quick-controls-B.png","actionsB":"ayarlar-tasarim-degerlendirme/assets/actions-B.png","bellB":"ayarlar-tasarim-degerlendirme/assets/bell.png","globeB":"ayarlar-tasarim-degerlendirme/assets/globe.png","supportB":"ayarlar-tasarim-degerlendirme/assets/support-icon.png","diamondB":"ayarlar-tasarim-degerlendirme/assets/reward-diamond.png","langB":"ayarlar-tasarim-degerlendirme/assets/language-value.png"})
+art["home-hud-bar"]="ana-sayfa-v4-tasarim/assets/85-B-home-hud-bar.png"
 function updateLabels(chapter,level){
   $("#profileChapter").textContent="Bölüm "+chapter
   $('#home b').textContent='Bölüm '+chapter
@@ -311,7 +356,13 @@ closeBtn.onclick=async()=>{menu.inert=true;await anim(panel,[{opacity:1},{opacit
 home.onclick=enter
 const scenes=$('#scenes'),pictures=[art['screen-background'],...["assets/background-study-01.png","assets/background-study-02.png","assets/background-study-03.png","assets/background-study-04.png","assets/background-study-05.png"]]
 ;["Klasik Atölye","Güneşli Şehir Atölyesi","Çatı Katı Tasarım Stüdyosu","Akdeniz Terzi Dükkânı","Gece Couture Atölyesi","Botanik Tekstil Stüdyosu"].forEach((n,i)=>scenes.add(new Option(n,i)))
-scenes.onchange=()=>{$('#room').src=pictures[scenes.selectedIndex];modal.hidden=true;anim($('#room'),[{opacity:.6},{opacity:1}],350)}
+function showWorkshop(index){
+ scenes.selectedIndex=index
+ stage.toggleAttribute('data-botanic',index===5)
+ $('#room').src=pictures[index]
+}
+showWorkshop(5)
+scenes.onchange=()=>{showWorkshop(scenes.selectedIndex);modal.hidden=true;anim($('#room'),[{opacity:.6},{opacity:1}],350)}
 const pufiPoses={"pufi-01-selam":"maskotlar/pufi/pufi-01-selam.png","pufi-02-basardik":"maskotlar/pufi/pufi-02-basardik.png","pufi-03-merakli":"maskotlar/pufi/pufi-03-merakli.png","pufi-04-mola":"maskotlar/pufi/pufi-04-mola.png"}
 function dialog(title,text,yes,action,no,other,pose){
  const mascot=document.getElementById('modalPufi')
@@ -542,6 +593,13 @@ const counters=stats.map(([id,label],i)=>{
  cell.append(dt,dd);$('#profileStats').append(cell)
  return dd
 })
+function updateHudPhoto(){
+ const photo=$('#hudPhoto')
+ photo.hidden=!player.avatar
+ if(player.avatar)photo.src=player.avatar
+ else photo.removeAttribute('src')
+}
+updateHudPhoto()
 function previewAvatar(src){
  photo.hidden=!src
  if(src)photo.src=src
@@ -623,7 +681,7 @@ upload.onchange=async()=>{
 editor.onsubmit=e=>{
  e.preventDefault()
  if($('#profileSave').disabled)return
- player.name=profileInput.value.trim();player.avatar=draft
+ player.name=profileInput.value.trim();player.avatar=draft;updateHudPhoto()
  const today=new Date()
  if(!player.memberSince&&(draft||player.name))player.memberSince=String(today.getMonth()+1).padStart(2,'0')+'/'+today.getFullYear()
  const saved=persistPlayer()
