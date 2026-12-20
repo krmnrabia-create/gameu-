@@ -97,24 +97,96 @@ header b{line-height:1}
 #case.lost .retryCount{font-size:13px;color:white;top:568px;text-align:center}
 noscript{position:fixed;inset:0;z-index:500;background:#134a44;padding:20vh 10%;font-size:18px}
 
+
+/* Atölye Kartı A — coordinates use the full, uncropped 941 × 1672 artboard. */
+main[data-profile]>:not(#room,.shade,#profile){visibility:hidden}
+#profile{z-index:50;background:#210d0694;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:grid;place-items:center;color:#622d14}
+.profileCard{width:390px;height:693px;position:relative;text-align:center;text-shadow:0 1px #fff6cb}
+.profileCard>*{position:absolute;margin:0}
+.profileCard>img{inset:0;filter:drop-shadow(0 6px 8px #24090370)}
+.profileCard :focus-visible{outline:3px solid #16ceea;outline-offset:2px}
+#profileTitle,#profileHeading{left:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.1;letter-spacing:-.7px}
+#profileTitle{top:13%;color:#fff7d6;font-size:37px;text-shadow:0 2px #963115,0 4px 3px #711812;-webkit-text-stroke:1px}
+#profileClose{left:89.5%;top:16%;transform:translate(-50%,-50%);width:max(58px,var(--touch));height:max(58px,var(--touch));display:grid;place-items:center;border-radius:50%}
+#profileClose img{width:57px;height:auto;filter:drop-shadow(0 3px 2px #651d1566)}
+#profileAvatar{left:8.1%;top:22.3%;width:26.5%;aspect-ratio:1;border-radius:19%;filter:drop-shadow(0 3px 3px #002d2b99)}
+#profileAvatar img:first-child{position:absolute;width:151%;height:151%;left:-24%;top:-26%}
+#localAvatar{position:absolute;inset:6%;width:88%;height:88%;border-radius:17%;clip-path:polygon(0 0,100% 0,100% 73%,91% 73%,85% 74%,79% 77%,75% 83%,73% 90%,73% 100%,0 100%)}
+.identity{top:23%;left:36%;width:29%;height:13%;display:grid;align-content:center;text-align:left;color:#ffeac3;text-shadow:0 2px 2px #003d34}
+#playerName{font-size:26px;line-height:34px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding-bottom:3px;color:#fff1cf}
+.identity>div{display:flex;align-items:center;font-size:15px;height:26px;white-space:nowrap;gap:5px}
+.identity span{width:28px;height:28px;overflow:hidden;flex:none}
+.identity span img{width:200%}
+.identity>div:last-child img{transform:translateX(-50%)}
+#playerTeam{overflow:hidden;text-overflow:ellipsis}
+.profileBadge{left:79%;top:29.4%;width:134px;height:89.33px;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px #002e26aa)}
+#profileChapter{position:absolute;inset:65% 13% 2%;display:grid;place-items:center;font-size:15px;color:#683015;white-space:nowrap}
+#profileHeading{top:42.9%;font-size:23px;-webkit-text-stroke:.35px}
+#profileStats{inset:46% 6.25% 13%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);font-variant-numeric:tabular-nums}
+#profileStats div{position:relative}
+#profileStats dt,#profileStats dd{position:absolute;left:0;right:0;margin:0;display:grid;place-content:center}
+#profileStats dt{top:58.7%;transform:translateY(-50%);font-size:13.5px;line-height:14.5px;letter-spacing:-.2px;white-space:pre-line}
+#profileStats dd{top:82%;transform:translateY(-50%);font-size:23px;color:#4b1d0a}
+#profileStats span{position:absolute;left:50%;top:-72px;transform:translateX(-50%);width:76px;height:76px;overflow:hidden;filter:drop-shadow(0 2px 1px #793b173d)}
+#profileStats div:nth-child(n+4) span{top:-68px;width:79px;height:79px}
+#profileStats img{width:300%;height:200%;position:absolute}
+#profileStats div:nth-child(3n+1) span{margin-left:-4px}
+#profileStats div:nth-child(3n) span{margin-left:3px}
+#profileEditor{inset:46.6% 6% 13.2%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#ffebcf;border-radius:18px}
+#profileInput{font:inherit;color:inherit;user-select:text;-webkit-user-select:text;background:#fffbef;padding:9px;border:2px solid #dca254;border-radius:12px;width:78%;text-align:center}
+#profileEditor button{min-height:44px;font-size:16px;padding:6px 15px}
+#profileEditor button:not(.wood){text-decoration:underline;text-underline-offset:4px}
+#profileEditor .wood{color:white}
+#photoStatus{font-size:13px;max-width:90%;min-height:30px}
+#profileNotice{top:92%;left:0;width:100%;font-size:14px;color:white;text-shadow:0 1px 2px #321}
 </style>
 <noscript>Oyunu açmak için HTML görüntüleyicinde JavaScript’i etkinleştir veya dosyayı tarayıcıda aç.</noscript><main><img id=room data-img=screen-background alt=""><img id=awning alt="" data-img=topbar-background><div class=shade></div>
-<header><div id=balance><img data-img=currency-counter alt="Elmas"><b aria-live="polite"></b></div><div id=rank><img data-img=level-badge alt=""><b></b></div><div class=hudRight><div id=energy role=meter aria-label="Enerji" aria-valuemin=0 aria-valuemax=100><img data-img=energy-meter alt=""><b></b></div><button id=settings aria-label=Ayarlar><img data-img=settings-button alt=""></button></div></header>
+<header><div id=balance><img data-img=currency-counter alt="Elmas"><b aria-live="polite"></b></div><button id=rank aria-label="Profili aç" aria-haspopup="dialog" aria-controls="profile"><img data-img=level-badge alt=""><b></b></button><div class=hudRight><div id=energy role=meter aria-label="Enerji" aria-valuemin=0 aria-valuemax=100><img data-img=energy-meter alt=""><b></b></div><button id=settings aria-label=Ayarlar><img data-img=settings-button alt=""></button></div></header>
 <div id=rack><img data-img=bottom-characters alt=""></div><button id=home aria-label="Bölüm 110"><img data-img=level-select-button alt=""><b></b></button>
 <section hidden id=menu><div id=case></div></section>
 <section hidden id=game><div class=bar><button id=pause class=round aria-label=Duraklat>Ⅱ</button><strong>BÖLÜM 110</strong><b id=moves></b></div><div id=target></div><div id=board></div><div id=powers></div><div id=guide><img class=pufi alt="Meraklı Pufi" src="maskotlar/pufi/pufi-03-merakli.png"><span id=hint role=status></span></div></section>
-<section class=veil hidden id=modal><div class=box><img class=pufi hidden id=modalPufi alt=""><img class=pufi hidden id=modalMimi alt="Mimi kutluyor" src="maskotlar/mimi/mimi-03-yasasin.png"><h2 id=head></h2><select hidden aria-label="Atölye arka planı" id=scenes></select><p id=desc></p><button class=wood id=ok></button><button class=link id=cancel></button></div></section><section hidden id=prefs role=dialog aria-modal=true aria-label="Ayarlar"></section></main>
+<section class=veil hidden id=modal><div class=box><img class=pufi hidden id=modalPufi alt=""><img class=pufi hidden id=modalMimi alt="Mimi kutluyor" src="maskotlar/mimi/mimi-03-yasasin.png"><h2 id=head></h2><select hidden aria-label="Atölye arka planı" id=scenes></select><p id=desc></p><button class=wood id=ok></button><button class=link id=cancel></button></div></section><section hidden id=prefs role=dialog aria-modal=true aria-label="Ayarlar"></section>
+<section id="profile" role="dialog" aria-modal="true" aria-labelledby="profileTitle" hidden>
+ <div class="profileCard">
+  <img data-img="profilePanel" alt="">
+  <h1 id="profileTitle">Profil</h1>
+  <button id="profileClose" aria-label="Profili kapat"><img data-img="close-button" alt=""></button>
+  <button id="profileAvatar" aria-label="Avatarı ve oyuncu adını düzenle" aria-controls="profileEditor">
+   <img data-img="profileBear" alt=""><img id="localAvatar" hidden alt="">
+  </button>
+  <div class="identity">
+   <b id="playerName" dir="auto"></b>
+   <div><span><img data-img="profileMeta" alt=""></span><b id="playerTeam"></b></div>
+   <div><span><img data-img="profileMeta" alt=""></span><time id="playerDate" title="Yerel profilin oluşturulduğu ay"></time></div>
+  </div>
+  <div class="profileBadge"><img data-img="level-badge" alt=""><b id="profileChapter"></b></div>
+  <h2 id="profileHeading">Genel İstatistikler</h2>
+  <dl id="profileStats" aria-labelledby="profileHeading"></dl>
+  <form id="profileEditor" hidden>
+   <label for="profileInput">Oyuncu adı</label>
+   <input id="profileInput" placeholder="Misafir" autocomplete="off" maxlength="18">
+   <div><button type="button" id="pickPhoto">Fotoğraf seç</button><button type="button" id="resetPhoto">Ayıya dön</button></div>
+   <input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp" hidden>
+   <small role="status" id="photoStatus"></small>
+   <div><button type="button" id="editCancel">Vazgeç</button><button type="submit" class="wood" id="profileSave">Kaydet</button></div>
+  </form>
+  <span id="profileNotice" role="status"></span>
+ </div>
+</section>
+</main>
 <script>
 const art={"modal-panel":"assembled-assets/modal-panel-A-v2.png","level-header":"assembled-assets/level-header-A.png","close-button":"assets/close-button-C.png","reward-frame":"assembled-assets/reward-frame-A.png","reward-money":"assembled-assets/reward-money-C.png","reward-glove-x1":"assembled-assets/reward-glove-x1-C.png","reward-label":"assembled-assets/reward-label-C.png","booster-label":"assembled-assets/booster-label-C.png","booster-rocket":"assembled-assets/booster-rocket-A.png","booster-tnt":"assembled-assets/booster-tnt-C.png","booster-rainbow":"assembled-assets/booster-rainbow-A.png","count-2":"assembled-assets/count-2-A.png","count-3":"assembled-assets/count-3-A.png","play-button":"assembled-assets/play-button-A.png","bottom-characters":"assembled-assets/bottom-characters-A.png","screen-background":"assembled-assets/screen-background-A.png"},$=s=>document.querySelector(s),stage=$('main'),panel=$('#case'),menu=$('#menu'),game=$('#game'),home=$('#home'),modal=$('#modal'),board=$('#board')
 Object.assign(art,{"close-button":"assets/close-button-C.png","topbar-background":"assets/topbar-background-C-balanced-v3.png","toggle-on":"assets/toggle-on-B-batch-v1.png","toggle-off":"assets/toggle-off-C-batch-v1.png","settings-list-tray":"assets/settings-list-tray-A-batch-v1.png","settings-control-icons":"assets/settings-control-icons-C-batch-v1.png","save-progress-button":"assets/save-progress-button-A-batch-v1.png","language-button":"assets/language-button-C-batch-v2.png","support-button":"assets/support-button-B-batch-v1.png","invite-button":"assets/invite-button-B-batch-v1.png","follow-button":"assets/follow-button-B-batch-v1.png","follow-reward-badge":"assets/follow-reward-badge-A-batch-v1.png","difficulty-label":"assets/difficulty-label-B-batch-v1.png","reward-multiplier-tag":"assets/reward-multiplier-tag-B-batch-v1.png","failure-message":"assets/failure-message-B-batch-v1.png","objective-status-row":"assets/objective-status-row-A-batch-v1.png","double-retry-offer":"assets/double-retry-offer-A-batch-v1.png"},{"level-select-button":"assets/24-B-level-select-button.png","settings-button":"assets/settings-button-C-balanced-v3.png","level-badge":"assets/level-badge-C-balanced-v3.png","currency-counter":"assets/currency-counter-B-diamond-v1.png","energy-meter":"assets/energy-meter-C-simple-v4.png"})
+Object.assign(art,{"profilePanel":"profil-ekrani/assets/profile-panel-A.png","profileBear":"profil-ekrani/assets/profile-avatar-bear-A.png","profileMeta":"profil-ekrani/assets/profile-meta-icons-2x1-A-clean.png","profileStats":"profil-ekrani/assets/profile-stat-icons-3x2-A.png"})
 function updateLabels(chapter,level){
+  $("#profileChapter").textContent="Bölüm "+chapter
   $('#home b').textContent='Bölüm '+chapter
   $('#rank b').textContent='LVL '+String(level).padStart(3,'0')
   $('.bar strong').textContent='BÖLÜM '+chapter
   stage.dataset.chapter=chapter
 }
 updateLabels(110,14)
-function fit(){stage.style.setProperty('--scale',Math.min(innerWidth/390,innerHeight/700))}
+function fit(){stage.style.setProperty("--touch",Math.ceil(44/Math.min(innerWidth/390,innerHeight/700))+"px");stage.style.setProperty('--scale',Math.min(innerWidth/390,innerHeight/700))}
 onresize=fit;fit()
 document.querySelectorAll('[data-img]').forEach(el=>el.src=art[el.dataset.img])
 let motion=!!Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -241,7 +313,7 @@ function guidePose(id,alt){
  anim(img,[{opacity:.5,scale:.93},{opacity:1,scale:1}],180)
 }
 function hint(){guidePose('pufi-03-merakli','Meraklı Pufi'); $('#hint').textContent=['Aynı renkte bitişik en az iki düğmeye dokun.','Temizlemek istediğin satıra dokun.','Patlamanın merkezini seç.','Temizlemek istediğin renge dokun.'][tool+1]}
-function start(){game.hidden=false;menu.hidden=true;modal.hidden=true;left=40;turn=16;tool=-1;grid=range.map(rnd);busy=false;draw();hint();guidePose('mimi-02-ise-koyulalim','Mimi işe koyuluyor');let row=$('#powers');row.replaceChildren();row.hidden=!chosen.size
+function start(){attempt=null;game.hidden=false;menu.hidden=true;modal.hidden=true;left=40;turn=16;tool=-1;grid=range.map(rnd);busy=false;draw();hint();guidePose('mimi-02-ise-koyulalim','Mimi işe koyuluyor');let row=$('#powers');row.replaceChildren();row.hidden=!chosen.size
 for(let i of chosen){let b=document.createElement('button');b.className='boost';b.innerHTML='<img alt="'+names[i]+'" src="'+art[ids[i]]+'">';row.append(b);b.onclick=()=>{if(busy)return;tool=tool===i?-1:i;for(let x of row.children)x.setAttribute('aria-pressed',x===b&&tool===i);hint()}}
 anim(game,[{opacity:0},{opacity:1}],230)}
 play.onclick=async()=>{menu.inert=true;await anim(panel,[{opacity:1},{opacity:0,transform:'scale(1.08)'}],185);menu.inert=false;start()}
@@ -249,7 +321,7 @@ $('#pause').onclick=()=>{if(!busy)dialog('Mola','Bölüm '+stage.dataset.chapter
 async function tap(i){if(busy)return
 let hit=tool<0?group(i):range.filter(j=>tool===0?Math.floor(j/7)===Math.floor(i/7):tool===1?Math.abs(j%7-i%7)<=1&&Math.abs(Math.floor(j/7)-Math.floor(i/7))<=1:grid[j]===grid[i])
 if(hit.length<2){guidePose('mimi-04-utangac','Utangaç Mimi');$('#hint').textContent='Bu düğme tek kaldı. Yan yana aynı renkte iki düğme bul.';anim(board.children[i],[0,-4,4,-2,0].map(x=>({translate:x+'px'})),190);return}
-busy=true
+busy=true;beginAttempt()
 if(tool>=0){let b=$('#powers [aria-pressed=true]');b.disabled=true;b.setAttribute('aria-pressed',false);tool=-1;hint()}else turn--
 hint();left=Math.max(0,left-hit.length);sparkle(board.children[i])
 await Promise.all(hit.map(j=>anim(board.children[j],[{scale:1},{scale:1.13,offset:.3},{scale:0,opacity:0}],160)))
@@ -257,7 +329,7 @@ let from=[]
 for(let c=0;c<7;c++){let dest=42+c;for(let j=dest;j>=0;j-=7)if(!hit.includes(j)){grid[dest]=grid[j];from[dest]=j;dest-=7}
 let offset=dest+7-c;for(;dest>=0;dest-=7){grid[dest]=rnd();from[dest]=dest-offset}}
 draw(from);if(motion)await new Promise(r=>setTimeout(r,360))
-busy=false;if(!left)dialog('Bölüm tamamlandı','40 düğme topladın!','Tekrar oyna',start,'Atölyeye dön',enter,'pufi-02-basardik');else if(!turn)enter(true)}
+busy=false;if(!left)finishAttempt();if(!left)dialog('Bölüm tamamlandı','40 düğme topladın!','Tekrar oyna',start,'Atölyeye dön',enter,'pufi-02-basardik');else if(!turn)enter(true)}
 
 function updateBalance(amount){
  const label=document.querySelector('#balance b')
@@ -272,4 +344,135 @@ function updateEnergy(value){
 }
 updateEnergy(100)
 updateBalance(48290)
+
+/* Only actual first attempts in this installation count. Other counters
+   stay unset until the corresponding game systems provide data. */
+const playerKey='moda-atolyesi.player.v1'
+let player={},attempt=null
+try{player=JSON.parse(localStorage.getItem(playerKey))||{}}catch{}
+if(!player || typeof player!=='object'||Array.isArray(player))player={}
+player.attempts=player.attempts||{}
+function persistPlayer(){
+ try{localStorage.setItem(playerKey,JSON.stringify(player));return true}catch{return false}
+}
+function beginAttempt(){
+ if(attempt)return
+ const chapter=stage.dataset.chapter
+ attempt={chapter,first:!Object.hasOwn(player.attempts,chapter)}
+ if(attempt.first){player.attempts[chapter]='played';persistPlayer()}
+}
+function finishAttempt(){
+ if(attempt?.first){player.attempts[attempt.chapter]='won';persistPlayer()}
+}
+const profile=$('#profile'),rank=$('#rank'),editor=$('#profileEditor'),avatar=$('#profileAvatar')
+const photo=$('#localAvatar'),upload=$('#photoFile'),profileInput=$('#profileInput')
+const stats=[
+ ['firstTryWins','İlk Deneme\nZaferi'],['helpsSent','Yapılan\nYardımlar'],['helpsReceived','Alınan\nYardımlar'],
+ ['areasCompleted','Tamamlanan\nAlanlar'],['collectionsCompleted','Tamamlanan\nKoleksiyon'],['seriesCompleted','Tamamlanan\nSeriler']
+]
+const counters=stats.map(([id,label],i)=>{
+ const cell=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd')
+ const clip=document.createElement('span'),icon=new Image()
+ icon.src=art.profileStats;icon.alt='';icon.style.left=-(i%3)*100+'%';icon.style.top=i>=3?'-100%':'0'
+ clip.append(icon);dt.append(clip,label);dd.dataset.counter=id
+ cell.append(dt,dd);$('#profileStats').append(cell)
+ return dd
+})
+function previewAvatar(src){
+ photo.hidden=!src
+ if(src)photo.src=src
+ else photo.removeAttribute('src')
+}
+function renderProfile(){
+ const name=$('#playerName'),date=$('#playerDate')
+ name.textContent=player.name||'Misafir'
+ name.style.fontSize='26px'
+ for(let px=25;px>=14&&name.scrollWidth>name.clientWidth;px--)name.style.fontSize=px+'px'
+ name.title=name.textContent
+ $('#playerTeam').textContent=player.team||'Takımsız'
+ date.textContent=player.memberSince||'—'
+ $('#profileChapter').textContent='Bölüm '+stage.dataset.chapter
+ previewAvatar(player.avatar)
+ const data={...player.stats,firstTryWins:Object.values(player.attempts).filter(v=>v==='won').length}
+ counters.forEach(dd=>{
+  const n=data[dd.dataset.counter],known=Number.isSafeInteger(n)&&n>=0
+  dd.textContent=known?n.toLocaleString('tr-TR'):'—'
+  dd.style.fontSize=(dd.textContent.length>6?14:dd.textContent.length>4?18:23)+'px'
+  if(known)dd.removeAttribute('aria-label');else dd.setAttribute('aria-label','Henüz veri yok')
+ })
+}
+let restore=[],draft='',photoToken=0
+function editProfile(edit){
+ ++photoToken
+ $('#profileSave').disabled=false
+ editor.hidden=!edit;$('#profileStats').hidden=edit
+ $('#profileHeading').textContent=edit?'Profili düzenle':'Genel İstatistikler'
+ avatar.setAttribute('aria-expanded',String(edit))
+ $('#profileNotice').textContent=''
+ upload.value=''
+ if(edit){
+  draft=player.avatar||'';profileInput.value=player.name||''
+  $('#photoStatus').textContent='Adın ve fotoğrafın yalnızca bu cihazda saklanır.'
+  profileInput.focus()
+ }else{renderProfile();avatar.focus()}
+}
+rank.onclick=()=>{
+ if(!profile.hidden)return
+ restore=[...stage.children].filter(el=>el!==profile&&!el.inert)
+ for(const el of restore)el.inert=true
+ stage.dataset.profile=''
+ profile.hidden=false;editProfile(false)
+ $('#profileClose').focus()
+ anim($('.profileCard'),[{opacity:0,transform:'translateY(10px) scale(.97)'},{opacity:1,transform:'none'}],190)
+}
+function closeProfile(){
+ ++photoToken;profile.hidden=true;delete stage.dataset.profile
+ for(const el of restore)el.inert=false
+ rank.focus()
+}
+$('#profileClose').onclick=closeProfile
+avatar.onclick=()=>editor.hidden?editProfile(true):upload.click()
+$('#editCancel').onclick=()=>editProfile(false)
+$('#pickPhoto').onclick=()=>upload.click()
+$('#resetPhoto').onclick=()=>{
+ ++photoToken;upload.value='';draft='';previewAvatar('');$('#profileSave').disabled=false
+ $('#photoStatus').textContent='Ayı avatarı seçildi.'
+}
+upload.onchange=async()=>{
+ const file=upload.files[0];if(!file)return
+ const token=++photoToken,status=$('#photoStatus')
+ let url
+ try{
+  $('#profileSave').disabled=true
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error()
+  url=URL.createObjectURL(file)
+  const img=new Image();img.src=url;await img.decode()
+  if(token!==photoToken)return
+  const canvas=document.createElement('canvas'),s=Math.min(img.naturalWidth,img.naturalHeight)
+  canvas.width=canvas.height=240
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff0d8';ctx.fillRect(0,0,240,240)
+  ctx.drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,240,240)
+  draft=canvas.toDataURL('image/png');previewAvatar(draft);status.textContent='Fotoğraf seçildi.'
+ }catch{if(token===photoToken)status.textContent='En fazla 12 MB boyutunda PNG, JPG veya WebP seç.'}
+ finally{if(url)URL.revokeObjectURL(url);if(token===photoToken)$('#profileSave').disabled=false}
+}
+editor.onsubmit=e=>{
+ e.preventDefault()
+ if($('#profileSave').disabled)return
+ player.name=profileInput.value.trim();player.avatar=draft
+ const today=new Date()
+ if(!player.memberSince&&(draft||player.name))player.memberSince=String(today.getMonth()+1).padStart(2,'0')+'/'+today.getFullYear()
+ const saved=persistPlayer()
+ editProfile(false)
+ if(!saved)$('#profileNotice').textContent='Değişiklikler yalnızca bu oturumda geçerli.'
+}
+profile.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();if(editor.hidden)closeProfile();else editProfile(false)}
+ if(e.key!=='Tab')return
+ const list=[...profile.querySelectorAll('button:enabled,input:enabled')].filter(el=>el.getClientRects().length)
+ const last=list[list.length-1]
+ if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();list[0].focus()}
+})
+
 </script></html>
