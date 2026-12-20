@@ -1,0 +1,275 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Pufi ve Mimi ile Moda Atölyesi’nde aynı renkteki düğmeleri topla."><title>Moda Atölyesi • 110</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;overflow:hidden;background:radial-gradient(ellipse,#584230,#191215 76%);color:#fff6d9;font:900 18px 'Trebuchet MS',Arial,sans-serif}main{position:absolute;left:50%;top:50%;width:390px;height:700px;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;box-shadow:0 0 80px #0009;isolation:isolate}img{display:block;width:100%;height:100%;pointer-events:none}button{color:inherit;font:inherit;cursor:pointer;border:none;padding:0;background:none;touch-action:manipulation;transition:translate .12s,scale .18s,filter .18s}button:active{translate:0 4px;scale:.95}button:focus-visible{outline:3px solid white}button:hover{filter:brightness(1.07)}[hidden]{display:none!important}
+#room,.shade,section{position:absolute;inset:0}.shade{background:radial-gradient(ellipse,#44180500 25%,#30140744 100%),linear-gradient(#1b0e2266,transparent 20%,#28102230 80%,#441a1340);pointer-events:none}#room{scale:1.035;transition:transform .4s}header{position:absolute;top:19px;width:100%;height:72px;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);padding:0 5px;gap:3px;align-items:center;font-variant-numeric:tabular-nums}.round,.wood{border:2px solid #ffcf62;box-shadow:0 2px 0 1px #733310,0 5px 6px #30090066,inset 0 2px 2px #fff8;background:linear-gradient(#29b9ac,#006469);border-radius:30px}.round{width:42px;height:42px;display:grid;place-items:center;font-size:25px;text-shadow:0 2px #663112}.wood{padding:10px 22px;text-shadow:0 2px #043d36;background:linear-gradient(#60d989,#078451);box-shadow:0 5px #074535,0 7px 8px #210e0a88,inset 0 2px #fff9}
+#menu{pointer-events:none;perspective:900px}#case{position:absolute;inset:0;transform-origin:50% 52%;transform-style:preserve-3d;transition:transform .25s ease-out}#case button{pointer-events:auto}.piece{position:absolute;filter:drop-shadow(0 4px 2px #26090077)}.base{filter:drop-shadow(0 5px 0 #763513) drop-shadow(0 14px 12px #28060999)}.banner{transform:translateZ(14px);filter:drop-shadow(0 7px 3px #3d110777)}.tray{overflow:hidden;border-radius:22px;box-shadow:0 4px 0 #76360c,0 9px 10px #021c1caa}.tray img{position:absolute;width:114%;height:196%;left:-7%;top:-55%}.boost{border-radius:50%;filter:drop-shadow(0 4px 0 #753707) drop-shadow(0 6px 4px #011c1a99)}.qty{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px}.boost[aria-pressed=true]{scale:1.06;box-shadow:0 0 0 3px #fff6a9,0 0 20px #ffe859}.boost[aria-pressed=true]:after{content:'✓';position:absolute;top:-4px;left:-3px;background:#13ad57;border:2px solid #fffbc5;border-radius:50%;width:23px;line-height:23px;color:white;text-shadow:0 2px #064e31}.play{filter:drop-shadow(0 4px 0 #763707) drop-shadow(0 8px 5px #00151099)}.play:after{content:'';position:absolute;inset:7% 3% 14%;border-radius:40px;background:linear-gradient(110deg,transparent 40%,#ffffed88 49%,transparent 58%) 100% 0/320% 100%;animation:shine 4s infinite;animation-play-state:var(--motion,running)} @keyframes shine{0%,70%{background-position:100% 0}95%,100%{background-position:0 0}}
+#rack{position:absolute;left:40px;bottom:16px;width:310px;height:19px;border-radius:6px;border:2px solid #783513;background:linear-gradient(#ffda91,#b76729 47%,#7a3919 51%,#a55123);box-shadow:0 6px 7px #43150888}#rack img{position:absolute;bottom:10px;width:264px;left:21px;height:73px;filter:drop-shadow(0 4px 2px #49190177)}
+#home{position:absolute;bottom:143px;left:96px;width:198px;font-size:23px}#game,.veil{background:#160b10a8;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px}#board{overflow:hidden}#game{background:linear-gradient(#081e21b8,#053434ee)}.bar{display:flex;width:350px;align-items:center;justify-content:space-between;text-shadow:0 2px #431a0b}.box,#board{background:linear-gradient(135deg,#207267,#073c3c);border:5px solid #f8bc55;box-shadow:0 5px #803715,0 10px 15px #0007,inset 0 5px 9px #012422;border-radius:24px}#board{width:360px;height:360px;padding:7px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:4px}.tile{border-radius:38%;background:radial-gradient(ellipse at 36% 14%,#fff9,transparent 40%),linear-gradient(#fff3,#0001),var(--c);box-shadow:inset 0 2px #fffc,inset 0 -4px #0003,0 3px 2px #001713aa;display:grid;place-items:center}.tile:before{content:'';width:62%;height:62%;border-radius:50%;border:2px solid #fffb;box-shadow:0 1px 2px #0005,inset 0 2px 3px #0003;background:radial-gradient(circle,#39221499 2px,transparent 3px) center/50% 50%}
+#powers{display:flex;gap:20px;height:65px}#powers button{width:62px;height:62px;position:relative}#powers button:disabled{opacity:.35;filter:grayscale(1)}#hint{font-size:15px}.box{width:308px;text-align:center;padding:28px 12px;display:grid;justify-items:center;gap:20px}.box h2{margin:0}.box p{margin:0;font-size:16px}.link{padding:9px}.spark{position:absolute;pointer-events:none;background:#fff4a7;width:9px;height:9px;clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#room{object-fit:cover}select{font:700 15px Arial;color:#663519;background:#fff0ca;padding:10px;width:256px;border-radius:14px;border:2px solid #efb64c}
+
+
+.hudRight{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px;align-items:center}#settings{width:44px;height:44px;border-radius:50%}
+/* Align the center of the cream label (82% of the badge) with the counters. */
+#rank{position:relative;width:92px;height:61px;transform:translateY(-32%)}
+header b{line-height:1}
+#rank b{position:absolute;inset:66% 10% 2%;display:grid;place-items:center;color:#703517;text-shadow:0 1px white;font-size:14px}
+#home{width:222px;height:74px;left:84px;color:#fff6cf;text-shadow:0 3px 1px #003527}
+#home b{position:absolute;inset:0;display:grid;place-items:center}
+#settings,#rank,#home{filter:drop-shadow(0 4px 2px #46210877)}
+
+
+#energy{position:relative;filter:drop-shadow(0 3px 2px #441c1177)}
+#energy img{height:auto}
+#energy b{position:absolute;inset:0 12% 0 20%;display:grid;place-items:center;font-size:16px;color:#fff;text-shadow:0 1px 1px #004c46,0 2px 3px #00423c;-webkit-text-stroke:1.8px #00665e;paint-order:stroke fill;font-variant-numeric:tabular-nums}
+#balance{justify-self:center;width:120px;height:62px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 3px 2px #441c1177)}
+#balance img{height:auto}
+#balance b{position:absolute;inset:0 28% 0 4%;display:grid;place-items:center;color:#773910;font-size:17px;text-shadow:0 1px #fff}
+
+
+
+
+
+
+
+#home b{font-size:25px;letter-spacing:.3px}
+
+.pufi{object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 3px #32100b54)}
+
+#guide{display:flex;align-items:center;gap:9px;width:340px;min-height:62px}
+#guide img{width:65px;height:62px;flex:none}
+#hint{font-size:15px;line-height:1.3;text-align:left;text-shadow:0 2px 2px #001b18}
+#modal .box{position:relative}
+#modal .box.withPufi{margin-top:123px;padding-top:35px}
+#modalPufi{position:absolute;bottom:calc(100% - 12px);width:156px;height:148px;left:50%;transform:translateX(-50%)}
+#prefs .screen{position:relative;width:100%;height:700px;isolation:isolate}#prefs .shell{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:fill}#prefs .mascot{position:absolute;top:-16px;left:15px;width:89px;height:110px;object-fit:contain}#prefs .close{position:absolute;right:27px;top:43px;width:29px;height:29px;object-fit:contain}#prefs .body{position:absolute;inset:53px 35px 33px;display:flex;flex-direction:column;gap:9px}#prefs .title{font-size:29px;text-align:center;margin:0 0 13px 37px;font-weight:900;color:#77451e}#prefs .rows{border:1px solid #dfc89e;border-radius:14px;background:#fff4dfb0;overflow:hidden;padding:0 12px;margin-bottom:5px}#prefs .row{display:flex;align-items:center;gap:9px;height:50px;font-weight:750;font-size:15px}#prefs .row+.row{border-top:1px solid #dfcba9}#prefs .icon{width:24px;text-align:center;font-size:22px;font-weight:800}#prefs .toggle{margin-left:auto;width:44px;height:25px;padding:3px;border:0;border-radius:20px;background:#bfad91;cursor:pointer}#prefs .toggle[aria-checked=true]{background:#199c8d}#prefs .knob{display:block;width:19px;height:19px;background:#fff5df;border-radius:50%;box-shadow:0 2px 3px #0003;transition:transform .16s}#prefs .toggle[aria-checked=true] .knob{transform:translateX(19px)}#prefs button.action{font:inherit;font-size:15px;font-weight:800;min-height:42px;border-radius:13px;border:1px solid #dfbc7e;box-shadow:0 3px 0 #194d4633;background:linear-gradient(#328f84,#17695f);color:#fff6df;cursor:pointer}#prefs .action .symbol{display:inline-block;margin-right:7px;font-size:20px;vertical-align:middle}#prefs .action.primary{min-height:48px;background:linear-gradient(#65bd39,#2f8123);border:2px solid #e7b444;font-size:17px}#prefs .small-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:3px}#prefs .small-actions button.action{color:#714a2b;background:#fff1d8;box-shadow:none;font-size:13px}#prefs .bonus{display:inline-block;margin-left:3px;font-size:10px;padding:2px 4px;border-radius:7px;background:#ffd261;color:#714a21}#prefs .legal{color:#76512e;text-align:center;text-decoration:underline;font-size:12px;font-weight:750;margin-top:auto}#prefs .version{text-align:center;font-size:10px;color:#9a7c57}#prefs .caption{font-size:12px;line-height:1.5;color:#78654e;margin:12px 0 20px}#prefs .status{font-size:12px;min-height:18px;text-align:center;color:#42736a}
+#prefs{position:absolute;inset:0;z-index:30;background:#20120c99;backdrop-filter:blur(4px);font:normal 15px ui-rounded,"Segoe UI",sans-serif;color:#623b24;padding-top:14px}
+#prefs .screen{height:682px}
+#prefs .body{gap:8px}
+#prefs .close{z-index:2;display:grid;place-items:center;top:36px;right:20px;width:44px;height:44px}
+#prefs .close img{width:29px;height:29px}
+#prefs .rows{flex-shrink:0}
+#prefs .version{font-weight:500}
+#visualPrefs{font-size:12px;font-weight:700;color:#17695f;padding:2px}
+#awning{position:absolute;top:0;left:0;width:100%;height:126px;mask-image:linear-gradient(black 46%,transparent);-webkit-mask-image:linear-gradient(black 46%,transparent)}
+#rank b{font-size:13px;letter-spacing:.2px;inset:66% 7% 2%}
+#settings{display:grid;place-items:center}#settings img{width:36px;height:36px}
+#prefs .rows{position:relative;isolation:isolate;padding:17px 25px 12px 19px;height:231px;border:0;background:none;margin:0}
+#prefs .rows>img{position:absolute;inset:0;z-index:-1}
+#prefs .row{border:0;height:47px;font-size:16px;gap:12px}
+#prefs .row:first-of-type,#prefs .row:last-child{height:54px}
+#prefs .row:first-of-type{padding-top:5px}
+#prefs .icon{width:30px;height:32px;overflow:hidden;position:relative}
+#prefs .icon img{position:absolute;width:120px;height:31px;top:0;left:calc(var(--i) * -30px)}
+#prefs .toggle{background:none;border:0;width:75px;height:43px;padding:0;position:relative}
+#prefs .toggle img{object-fit:contain}
+#prefs .toggle[aria-checked=true] img:last-child,#prefs .toggle[aria-checked=false] img:first-child{display:none}
+#prefs .body{gap:5px;inset:53px 39px 37px}
+#prefs .title{margin-bottom:4px}
+#prefs button.action{background:none;border:none;box-shadow:none;position:relative;display:grid;align-items:center;justify-items:center;height:54px;min-height:54px;width:254px;margin:0 auto;color:#fff;font-size:16px;font-weight:900;text-shadow:0 1px 3px #00382f}
+#prefs button.action img,.tagImg{position:absolute;inset:0;width:100%;height:100%}
+#prefs button.action b{position:relative;margin-left:13%}
+#prefs button.primary{height:60px;min-height:60px;width:282px;font-size:18px}
+#prefs button.help,#prefs .small-actions button.action{color:#642f12;text-shadow:0 1px 1px #ffe8b9}
+#prefs .small-actions{margin:0;gap:6px;padding:0 4px}
+#prefs .small-actions button.action{width:100%;height:46px;min-height:46px;font-size:14px}
+#prefs .small-actions button.action b{margin-left:18%}
+#prefs .small-actions .badge{position:absolute;right:-4px;bottom:-9px;width:53px;height:22px;font:900 12px/22px Arial;padding-left:5px}
+#prefs .badge span{position:relative}
+#prefs .status{margin-top:5px;min-height:16px}#prefs .version{font-size:12px}
+#prefs .legal{margin:0}#visualPrefs{padding:0}
+#case .gemReward{display:grid;place-items:center}
+.gemReward b{position:absolute;left:0;width:75%;color:#6c3519;text-align:center;font-size:16px;text-shadow:0 1px white}
+#case.lost .hideOnLoss{display:none}
+#case .lossOnly{display:none}
+#case.lost .lossOnly{display:grid;place-items:center;pointer-events:none}
+#case .lossOnly img{position:absolute;inset:0}
+#case .lossOnly b{position:relative;color:#793a24;font:900 16px 'Trebuchet MS',sans-serif;text-shadow:0 1px #fff3be}
+#case .lossOnly.message b{margin-left:17%;font-size:18px}
+#case .lossOnly.difficulty b{margin-left:18%;font-size:15px}
+#case .lossOnly.bonusLabel b{margin-top:47%;font-size:12px;line-height:1.15;text-align:center}
+#case .lossOnly.offer b{font-size:19px}
+#case.lost .play{display:grid;place-items:center}
+#case.lost .play b{position:absolute;text-shadow:0 2px 2px #013927;font-size:20px}
+#case.lost .play:after{display:none}
+#case.lost .boost{top:411px!important;width:64px!important;height:65px!important;margin-left:3px}
+#case.lost .pickLabel{top:366px!important;width:147px!important;height:39px!important;left:121px!important}
+#case.lost .retryCount{font-size:13px;color:white;top:568px;text-align:center}
+noscript{position:fixed;inset:0;z-index:500;background:#134a44;padding:20vh 10%;font-size:18px}
+
+</style>
+<noscript>Oyunu açmak için HTML görüntüleyicinde JavaScript’i etkinleştir veya dosyayı tarayıcıda aç.</noscript><main><img id=room data-img=screen-background alt=""><img id=awning alt="" data-img=topbar-background><div class=shade></div>
+<header><div id=balance><img data-img=currency-counter alt="Elmas"><b aria-live="polite"></b></div><div id=rank><img data-img=level-badge alt=""><b></b></div><div class=hudRight><div id=energy role=meter aria-label="Enerji" aria-valuemin=0 aria-valuemax=100><img data-img=energy-meter alt=""><b></b></div><button id=settings aria-label=Ayarlar><img data-img=settings-button alt=""></button></div></header>
+<div id=rack><img data-img=bottom-characters alt=""></div><button id=home aria-label="Bölüm 110"><img data-img=level-select-button alt=""><b></b></button>
+<section hidden id=menu><div id=case></div></section>
+<section hidden id=game><div class=bar><button id=pause class=round aria-label=Duraklat>Ⅱ</button><strong>BÖLÜM 110</strong><b id=moves></b></div><div id=target></div><div id=board></div><div id=powers></div><div id=guide><img class=pufi alt="Meraklı Pufi" src="maskotlar/pufi/pufi-03-merakli.png"><span id=hint role=status></span></div></section>
+<section class=veil hidden id=modal><div class=box><img class=pufi hidden id=modalPufi alt=""><img class=pufi hidden id=modalMimi alt="Mimi kutluyor" src="maskotlar/mimi/mimi-03-yasasin.png"><h2 id=head></h2><select hidden aria-label="Atölye arka planı" id=scenes></select><p id=desc></p><button class=wood id=ok></button><button class=link id=cancel></button></div></section><section hidden id=prefs role=dialog aria-modal=true aria-label="Ayarlar"></section></main>
+<script>
+const art={"modal-panel":"assembled-assets/modal-panel-A-v2.png","level-header":"assembled-assets/level-header-A.png","close-button":"assets/close-button-C.png","reward-frame":"assembled-assets/reward-frame-A.png","reward-money":"assembled-assets/reward-money-C.png","reward-glove-x1":"assembled-assets/reward-glove-x1-C.png","reward-label":"assembled-assets/reward-label-C.png","booster-label":"assembled-assets/booster-label-C.png","booster-rocket":"assembled-assets/booster-rocket-A.png","booster-tnt":"assembled-assets/booster-tnt-C.png","booster-rainbow":"assembled-assets/booster-rainbow-A.png","count-2":"assembled-assets/count-2-A.png","count-3":"assembled-assets/count-3-A.png","play-button":"assembled-assets/play-button-A.png","bottom-characters":"assembled-assets/bottom-characters-A.png","screen-background":"assembled-assets/screen-background-A.png"},$=s=>document.querySelector(s),stage=$('main'),panel=$('#case'),menu=$('#menu'),game=$('#game'),home=$('#home'),modal=$('#modal'),board=$('#board')
+Object.assign(art,{"close-button":"assets/close-button-C.png","topbar-background":"assets/topbar-background-C-balanced-v3.png","toggle-on":"assets/toggle-on-B-batch-v1.png","toggle-off":"assets/toggle-off-C-batch-v1.png","settings-list-tray":"assets/settings-list-tray-A-batch-v1.png","settings-control-icons":"assets/settings-control-icons-C-batch-v1.png","save-progress-button":"assets/save-progress-button-A-batch-v1.png","language-button":"assets/language-button-C-batch-v2.png","support-button":"assets/support-button-B-batch-v1.png","invite-button":"assets/invite-button-B-batch-v1.png","follow-button":"assets/follow-button-B-batch-v1.png","follow-reward-badge":"assets/follow-reward-badge-A-batch-v1.png","difficulty-label":"assets/difficulty-label-B-batch-v1.png","reward-multiplier-tag":"assets/reward-multiplier-tag-B-batch-v1.png","failure-message":"assets/failure-message-B-batch-v1.png","objective-status-row":"assets/objective-status-row-A-batch-v1.png","double-retry-offer":"assets/double-retry-offer-A-batch-v1.png"},{"level-select-button":"assets/24-B-level-select-button.png","settings-button":"assets/settings-button-C-balanced-v3.png","level-badge":"assets/level-badge-C-balanced-v3.png","currency-counter":"assets/currency-counter-B-diamond-v1.png","energy-meter":"assets/energy-meter-C-simple-v4.png"})
+function updateLabels(chapter,level){
+  $('#home b').textContent='Bölüm '+chapter
+  $('#rank b').textContent='LVL '+String(level).padStart(3,'0')
+  $('.bar strong').textContent='BÖLÜM '+chapter
+  stage.dataset.chapter=chapter
+}
+updateLabels(110,14)
+function fit(){stage.style.setProperty('--scale',Math.min(innerWidth/390,innerHeight/700))}
+onresize=fit;fit()
+document.querySelectorAll('[data-img]').forEach(el=>el.src=art[el.dataset.img])
+let motion=!!Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches
+function anim(el,frames,duration,delay=0){if(motion&&el.animate)return el.animate(frames,{duration,delay,easing:'cubic-bezier(.22,.74,.24,1)',fill:'backwards'}).finished.catch(()=>{})}
+function part(id,x,y,w,h,cls='',label=''){
+let el=document.createElement(label?'button':'div')
+el.className='piece '+cls
+if(label)el.setAttribute('aria-label',label)
+el.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px'
+el.innerHTML='<img alt="" src="'+art[id]+'">'
+panel.append(el);return el}
+part('modal-panel',31,127,328,454,'base')
+part('reward-frame',62,195,266,120,'tray')
+part('reward-money',93,215,204,82)
+part('reward-label',128,294,134,33)
+part('currency-counter',112,172,96,34,'gemReward').insertAdjacentHTML('beforeend','<b>+20</b>')
+part('reward-glove-x1',215,169,44,46)
+part('level-header',73,86,244,78,'banner').setAttribute('aria-label','Bölüm 110')
+const closeBtn=part('close-button',314,124,41,43,'','Kapat')
+part('booster-label',109,341,172,46,'pickLabel')
+const names=['Makara','Dikiş patlaması','Gökkuşağı'],ids=['booster-rocket','booster-tnt','booster-rainbow'],chosen=new Set()
+function sparkle(el){
+if(!motion)return
+let a=el.getBoundingClientRect(),b=stage.getBoundingClientRect(),s=390/b.width
+for(let i=0;i<10;i++){let p=document.createElement('i'),t=i*.628,r=a.width*s*.53;p.className='spark';p.style.left=(a.left+a.width/2-b.left)*s-4+'px';p.style.top=(a.top+a.height/2-b.top)*s-4+'px';stage.append(p)
+let tr=k=>'translate('+Math.cos(t)*r*k+'px,'+Math.sin(t)*r*k+'px)'
+anim(p,[{transform:tr(.6)+' scale(.3)'},{transform:tr(1)+' scale(1.25)',offset:.42},{transform:tr(1.5)+' scale(0)',opacity:0}],430,i%3*22).then(()=>p.remove())}}
+ids.forEach((id,i)=>{let b=part(id,73+i*87,398,70,72,'boost',names[i]);b.innerHTML+='<img class=qty alt="" src="'+art[i===2?'count-3':'count-2']+'">';b.setAttribute('aria-pressed',false);b.onclick=()=>{if(chosen.has(i))chosen.delete(i);else{chosen.add(i);sparkle(b)}b.setAttribute('aria-pressed',chosen.has(i));anim(b,[{transform:'scale(.88)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],260)}})
+const play=part('play-button',109,492,172,59,'play','Oyna')
+for(const el of [...panel.children].slice(1,6))el.classList.add('hideOnLoss')
+function lossPart(id,x,y,w,h,style,label){
+ const node=part(id,x,y,w,h,'lossOnly '+style)
+ if(label){const b=document.createElement('b');b.textContent=label;node.append(b)}
+ return node
+}
+lossPart('difficulty-label',114,164,162,40,'difficulty','Zor Bölüm')
+lossPart('failure-message',81,209,228,53,'message','Bölüm Başarısız!')
+lossPart('objective-status-row',114,268,196,70,'objectives','').setAttribute('aria-label','Bir hedef kaldı')
+lossPart('reward-multiplier-tag',48,193,60,89,'bonusLabel','+30 Ödüller ×3')
+lossPart('double-retry-offer',264,484,57,64,'offer','×2')
+let missing=document.createElement('div')
+missing.className='piece lossOnly'
+missing.style.cssText='left:66px;top:341px;width:258px;font-size:14px;text-align:center'
+panel.append(missing)
+function enter(lost=false){
+ const failed=lost===true
+ panel.classList.toggle('lost',failed)
+ missing.textContent=failed?left+' düğme kaldı':''
+ play.firstElementChild.src=art[failed?'level-select-button':'play-button']
+ play.setAttribute('aria-label',failed?'Tekrar Dene':'Oyna')
+ play.querySelector('b')?.remove()
+ if(failed)play.insertAdjacentHTML('beforeend','<b>Tekrar Dene</b>')
+ menu.hidden=false;game.hidden=home.hidden=modal.hidden=true;anim(panel,[{transform:'translateY(36px) scale(.86)',opacity:0},{transform:'translateY(-3px) scale(1.018)',offset:.72},{transform:'none'}],380)}
+home.hidden=false;menu.hidden=true
+stage.onpointermove=e=>{if(!motion||e.pointerType!='mouse')return;let r=stage.getBoundingClientRect();panel.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*4+'deg) rotateX('+( .5-(e.clientY-r.top)/r.height)*3+'deg)'}
+stage.onpointerleave=()=>panel.style.transform=''
+closeBtn.onclick=async()=>{menu.inert=true;await anim(panel,[{opacity:1},{opacity:0,transform:'scale(.88) translateY(35px)'}],180);menu.hidden=true;home.hidden=false;menu.inert=false}
+home.onclick=enter
+const scenes=$('#scenes'),pictures=[art['screen-background'],...["assets/background-study-01.png","assets/background-study-02.png","assets/background-study-03.png","assets/background-study-04.png","assets/background-study-05.png"]]
+;["Klasik Atölye","Güneşli Şehir Atölyesi","Çatı Katı Tasarım Stüdyosu","Akdeniz Terzi Dükkânı","Gece Couture Atölyesi","Botanik Tekstil Stüdyosu"].forEach((n,i)=>scenes.add(new Option(n,i)))
+scenes.onchange=()=>{$('#room').src=pictures[scenes.selectedIndex];modal.hidden=true;anim($('#room'),[{opacity:.6},{opacity:1}],350)}
+const pufiPoses={"pufi-01-selam":"maskotlar/pufi/pufi-01-selam.png","pufi-02-basardik":"maskotlar/pufi/pufi-02-basardik.png","pufi-03-merakli":"maskotlar/pufi/pufi-03-merakli.png","pufi-04-mola":"maskotlar/pufi/pufi-04-mola.png"}
+function dialog(title,text,yes,action,no,other,pose){
+ const mascot=document.getElementById('modalPufi')
+ const celebrating=pose==='pufi-02-basardik'
+ const mimi=document.getElementById('modalMimi')
+ mimi.hidden=!celebrating
+ mascot.parentElement.classList.toggle('celebrate',celebrating)
+ if(celebrating)anim(mimi,[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],280,145)
+ mascot.hidden=!pose
+ mascot.parentElement.classList.toggle('withPufi',!!pose)
+ if(pose){
+   mascot.src=pufiPoses[pose]
+   mascot.alt=pose==='pufi-04-mola'?'Pufi mola veriyor':'Pufi başarıyı kutluyor'
+   anim(mascot,[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],280,90)
+ }
+scenes.hidden=title!=='Görünüm';modal.hidden=false;$('#head').textContent=title;$('#desc').textContent=text;for(let [id,label,fn] of [['ok',yes,action],['cancel',no,other]]){let b=$('#'+id);b.textContent=label;b.onclick=()=>{modal.hidden=true;fn?.()}}anim($('.box'),[{transform:'scale(.85)'},{transform:'scale(1)'}],240)}
+let preferences={music:true,sound:true,vibration:true,notifications:false};try{Object.assign(preferences,JSON.parse(localStorage.getItem('ayarlar-preview-preferences')||'{}'))}catch{}
+const ROWS=[['music','♫','Müzik'],['sound','◖','Ses'],['vibration','▯','Titreşim'],['notifications','♧','Bildirimler']];
+
+const prefs=$('#prefs')
+prefs.innerHTML=`<div class="screen"><img class="shell" alt="" src="assets/settings-panel-C-shell-v4-clean.png"><img class="mascot" src="maskotlar/pufi/pufi-01-selam.png" alt="Onaylı Pufi Selam pozu"><button class="close" aria-label="Kapat"><img src="assets/close-button-C.png" alt=""></button><div class="body"><h3 class="title">Ayarlar</h3><div class="rows"><img alt="" src="${art['settings-list-tray']}">${ROWS.map(([key,icon,label],i)=>`<div class="row"><span class="icon" aria-hidden="true"><img alt="" style="--i:${i}" src="${art['settings-control-icons']}"></span><span>${label}</span><button class="toggle" role="switch" aria-label="${label}" aria-checked="${!!preferences[key]}" data-key="${key}"><img alt="" src="${art['toggle-on']}"><img alt="" src="${art['toggle-off']}"></button></div>`).join('')}</div><button class="action primary" data-action="save"><img alt="" src="assets/save-progress-button-A-batch-v1.png"><b>İlerlemeyi Kaydet</b></button><button class="action" data-action="preview"><img alt="" src="assets/language-button-C-batch-v2.png"><b>Dil Değiştir</b></button><button class="action help" data-action="preview"><img alt="" src="assets/support-button-B-batch-v1.png"><b>Destek ve Yardım</b></button><div class="small-actions"><button class="action" data-action="preview"><img alt="" src="assets/invite-button-B-batch-v1.png"><b>Davet Et</b></button><button class="action" data-action="preview"><img alt="" src="assets/follow-button-B-batch-v1.png"><b>Takip Et</b><span class="badge"><img alt="" src="assets/follow-reward-badge-A-batch-v1.png"><span>+100</span></span></button></div><div class="status" role="status"></div><button class="legal" data-action="preview">Şartlar ve Gizlilik</button><button id="visualPrefs">Görünüm ve hareket</button><span class="version">Sürüm 1.0.0</span></div></div>`
+prefs.addEventListener('click',event=>{const toggle=event.target.closest('[data-key]');if(toggle){preferences[toggle.dataset.key]=!preferences[toggle.dataset.key];prefs.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-checked',String(!!preferences[b.dataset.key])));return;}const action=event.target.closest('[data-action]');if(!action)return;const status=action.closest('.body').querySelector('.status');if(action.dataset.action==='save'){try{localStorage.setItem('ayarlar-preview-preferences',JSON.stringify(preferences));status.textContent='Tercihler bu tarayıcıya kaydedildi.'}catch{status.textContent='Tarayıcı kaydı kullanılamadı.'}}else status.textContent='Bu özellik önizlemede kullanılamıyor.';});
+
+function setPrefs(open){
+ prefs.hidden=!open
+ for(const child of stage.children)if(child!==prefs)child.inert=open
+ if(open){
+   anim(prefs.querySelector('.screen'),[{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],210)
+   prefs.querySelector('.close').focus({preventScroll:true})
+ }else $('#settings').focus({preventScroll:true})
+}
+$('#settings').onclick=()=>setPrefs(true)
+prefs.querySelector('.close').onclick=()=>setPrefs(false)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!prefs.hidden)setPrefs(false)})
+$('#visualPrefs').onclick=()=>{
+ setPrefs(false)
+ function view(){
+   dialog('Görünüm','Hareket efektleri '+(motion?'açık':'kapalı'),motion?'Efektleri kapat':'Efektleri aç',()=>{
+     motion=!motion
+     panel.style.transform=''
+     $('.play').style.setProperty('--motion',motion?'running':'paused')
+     view()
+   },'Ayarlara dön',()=>setPrefs(true))
+ }
+ view()
+}
+let busy=false,grid,left,turn,tool
+const colors=['#ef4548','#159ffa','#ffb300','#23ba79','#a965ed'],rnd=()=>Math.floor(Math.random()*5),range=Array.from({length:49},(_,i)=>i)
+function group(i){let seen=new Set([i]);for(let n of seen)for(let j of [n-7,n+7,n-1,n+1])if(grid[j]===grid[i]&&Math.abs(j%7-n%7)<2)seen.add(j);return [...seen]}
+function draw(from){if(!range.some(i=>group(i).length>1))grid[1]=grid[0]
+$('#moves').textContent=turn+' hamle';$('#target').textContent=left+' düğme topla'
+board.replaceChildren()
+range.forEach(i=>{let b=document.createElement('button');b.className='tile';b.style.setProperty('--c',colors[grid[i]]);b.setAttribute('aria-label',['Kırmızı','Mavi','Sarı','Yeşil','Mor'][grid[i]]+' düğme');board.append(b);b.onclick=()=>tap(i)
+let d=from?(i-from[i])/7:1
+if(d)anim(b,[{transform:'translateY(-'+(from?d*48:26)+'px)',opacity:from&&from[i]>=0?1:0},{transform:'translateY(2px)',opacity:1,offset:.83},{transform:'none'}],180+25*d,from?0:i%7*18)})}
+const mimiPoses={"mimi-02-ise-koyulalim":"maskotlar/mimi/mimi-02-ise-koyulalim.png","mimi-03-yasasin":"maskotlar/mimi/mimi-03-yasasin.png","mimi-04-utangac":"maskotlar/mimi/mimi-04-utangac.png"}
+function guidePose(id,alt){
+ const img=document.querySelector('#guide img')
+ const src=mimiPoses[id]||pufiPoses[id]
+ if(img.getAttribute('src')===src)return
+ img.src=src
+ img.alt=alt
+ anim(img,[{opacity:.5,scale:.93},{opacity:1,scale:1}],180)
+}
+function hint(){guidePose('pufi-03-merakli','Meraklı Pufi'); $('#hint').textContent=['Aynı renkte bitişik en az iki düğmeye dokun.','Temizlemek istediğin satıra dokun.','Patlamanın merkezini seç.','Temizlemek istediğin renge dokun.'][tool+1]}
+function start(){game.hidden=false;menu.hidden=true;modal.hidden=true;left=40;turn=16;tool=-1;grid=range.map(rnd);busy=false;draw();hint();guidePose('mimi-02-ise-koyulalim','Mimi işe koyuluyor');let row=$('#powers');row.replaceChildren();row.hidden=!chosen.size
+for(let i of chosen){let b=document.createElement('button');b.className='boost';b.innerHTML='<img alt="'+names[i]+'" src="'+art[ids[i]]+'">';row.append(b);b.onclick=()=>{if(busy)return;tool=tool===i?-1:i;for(let x of row.children)x.setAttribute('aria-pressed',x===b&&tool===i);hint()}}
+anim(game,[{opacity:0},{opacity:1}],230)}
+play.onclick=async()=>{menu.inert=true;await anim(panel,[{opacity:1},{opacity:0,transform:'scale(1.08)'}],185);menu.inert=false;start()}
+$('#pause').onclick=()=>{if(!busy)dialog('Mola','Bölüm '+stage.dataset.chapter,'Devam et',null,'Atölyeye dön',enter,'pufi-04-mola')}
+async function tap(i){if(busy)return
+let hit=tool<0?group(i):range.filter(j=>tool===0?Math.floor(j/7)===Math.floor(i/7):tool===1?Math.abs(j%7-i%7)<=1&&Math.abs(Math.floor(j/7)-Math.floor(i/7))<=1:grid[j]===grid[i])
+if(hit.length<2){guidePose('mimi-04-utangac','Utangaç Mimi');$('#hint').textContent='Bu düğme tek kaldı. Yan yana aynı renkte iki düğme bul.';anim(board.children[i],[0,-4,4,-2,0].map(x=>({translate:x+'px'})),190);return}
+busy=true
+if(tool>=0){let b=$('#powers [aria-pressed=true]');b.disabled=true;b.setAttribute('aria-pressed',false);tool=-1;hint()}else turn--
+hint();left=Math.max(0,left-hit.length);sparkle(board.children[i])
+await Promise.all(hit.map(j=>anim(board.children[j],[{scale:1},{scale:1.13,offset:.3},{scale:0,opacity:0}],160)))
+let from=[]
+for(let c=0;c<7;c++){let dest=42+c;for(let j=dest;j>=0;j-=7)if(!hit.includes(j)){grid[dest]=grid[j];from[dest]=j;dest-=7}
+let offset=dest+7-c;for(;dest>=0;dest-=7){grid[dest]=rnd();from[dest]=dest-offset}}
+draw(from);if(motion)await new Promise(r=>setTimeout(r,360))
+busy=false;if(!left)dialog('Bölüm tamamlandı','40 düğme topladın!','Tekrar oyna',start,'Atölyeye dön',enter,'pufi-02-basardik');else if(!turn)enter(true)}
+
+function updateBalance(amount){
+ const label=document.querySelector('#balance b')
+ label.textContent=amount.toLocaleString('tr-TR')
+ label.style.fontSize=Math.min(17,135/label.textContent.length)+'px'
+}
+function updateEnergy(value){
+ const energy=document.getElementById('energy')
+ const percent=Math.max(0,Math.min(100,Math.round(Number(value)||0)))
+ energy.setAttribute('aria-valuenow',percent)
+ energy.querySelector('b').textContent='%'+percent
+}
+updateEnergy(100)
+updateBalance(48290)
+</script></html>
